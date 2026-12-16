@@ -313,9 +313,9 @@
                             >
                                 <Icon icon="mdi:cog-outline" class="w-5 h-5" />
                                 {#if hasUpdate}
-                                    <span
-                                        class="absolute top-1 right-1 w-2 h-2 rounded-full bg-warning animate-pulse z-10 pointer-events-none"
-                                    ></span>
+                                    <md-gb-badge
+                                        class="update-dot absolute top-1 right-1 z-10 pointer-events-none animate-pulse"
+                                    ></md-gb-badge>
                                 {/if}
                             </button>
                             <a

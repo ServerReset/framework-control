@@ -10,6 +10,7 @@ import '@material/web/chips/assist-chip.js';
 import '@material/web/labs/gb/components/menu/md-gb-menu.js';
 import '@material/web/labs/gb/components/menu/md-gb-menu-item.js';
 import '@material/web/labs/gb/components/card/md-gb-card.js';
+import '@material/web/labs/gb/components/badge/md-gb-badge.js';
 import App from './App.svelte';
 import { OpenAPI } from './api';
 import { startConfigEvents, followConfig } from './lib/config';

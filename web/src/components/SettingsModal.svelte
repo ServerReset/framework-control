@@ -247,45 +247,49 @@
                             Updates
                         </h4>
                         {#if isPaused}
-                            <div class="badge badge-neutral badge-sm gap-1">
-                                <Icon icon="mdi:pause-circle" class="w-3 h-3" />
-                                Paused Updates
-                            </div>
-
-                            <p class="text-xs opacity-70">
-                                Version {currentVersion}
-                            </p>
+                            <span class="status-label">
+                                <md-gb-badge class="status-dot dot-neutral"
+                                ></md-gb-badge>
+                                Updates paused · {currentVersion}
+                            </span>
                         {:else if !updatesEnabled}
-                            <div class="badge badge-neutral badge-sm gap-1">
+                            <span class="status-label">
+                                <md-gb-badge class="status-dot dot-neutral"
+                                ></md-gb-badge>
                                 Version {currentVersion}
-                            </div>
+                            </span>
                         {:else if newVersionAvailable}
-                            <div class="badge badge-warning badge-sm gap-1">
-                                <Icon icon="mdi:package-up" class="w-3 h-3" />
+                            <span class="status-label">
+                                <md-gb-badge class="status-dot dot-warning"
+                                ></md-gb-badge>
                                 v{currentVersion} → v{latestVersion}
-                            </div>
+                            </span>
                         {:else if currentVersion && latestVersion}
-                            <div class="badge badge-success badge-sm gap-1">
-                                <Icon icon="mdi:check-circle" class="w-3 h-3" />
+                            <span class="status-label">
+                                <md-gb-badge class="status-dot dot-success"
+                                ></md-gb-badge>
                                 Up to date · v{currentVersion}
-                            </div>
+                            </span>
                         {:else}
-                            <div class="badge badge-ghost badge-sm gap-1">
-                                <Icon
-                                    icon="mdi:loading animate-spin"
-                                    class="w-3 h-3"
-                                />
-                                Checking...
-                            </div>
+                            <span class="status-label">
+                                <md-gb-badge
+                                    class="status-dot dot-neutral animate-pulse"
+                                ></md-gb-badge>
+                                Checking…
+                            </span>
                         {/if}
                         {#if $announcement}
-                            <button
-                                class="badge badge-info badge-sm gap-1 hover:brightness-110"
+                            <md-assist-chip
+                                label="What's new"
+                                elevated
                                 on:click={() => (showAnnouncement = true)}
                             >
-                                <Icon icon="mdi:bullhorn" class="w-3 h-3" />
-                                What's new
-                            </button>
+                                <Icon
+                                    slot="icon"
+                                    icon="mdi:bullhorn"
+                                    class="w-4 h-4"
+                                />
+                            </md-assist-chip>
                         {/if}
                     </div>
                     <div class="text-xs opacity-70 space-y-1 mt-1">

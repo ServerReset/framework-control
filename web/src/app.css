@@ -651,22 +651,29 @@ input.btn[type='checkbox']:checked {
 	color: var(--md-on-secondary-container);
 }
 
-.md-chip {
+/* Material badge indicators ------------------------------------------------ */
+md-gb-badge.status-dot::part(badge),
+md-gb-badge.update-dot::part(badge) {
+	width: 8px;
+	height: 8px;
+}
+md-gb-badge.dot-neutral::part(badge) {
+	background-color: var(--md-outline);
+}
+md-gb-badge.dot-warning::part(badge),
+md-gb-badge.update-dot::part(badge) {
+	background-color: oklch(var(--wa));
+}
+md-gb-badge.dot-success::part(badge) {
+	background-color: oklch(var(--su));
+}
+
+.status-label {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4rem;
-	height: 2rem;
-	padding-inline: 0.85rem;
-	border-radius: var(--md-corner-sm);
-	border: 1px solid var(--md-outline-variant);
-	background: var(--md-surface-container-high);
-	color: var(--md-on-surface-variant);
 	font-size: 0.75rem;
-	font-weight: 600;
-	white-space: nowrap;
-}
-.md-chip:hover {
-	background: color-mix(in oklab, var(--md-surface-container-high) 92%, var(--md-on-surface));
+	color: var(--md-on-surface-variant);
 }
 
 /* Expressive entrance for dashboard panels */

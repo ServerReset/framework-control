@@ -8,11 +8,17 @@ the interactive controls come from Google's own Material Web components.
 
 - **`@material/web` 2.5.0** is a dependency. Its `labs/gb` tree is the M3
   Expressive implementation: buttons, icon buttons, switches, checkboxes,
-  cards, menus and more. The app uses the gb button/icon-button styles plus
-  `<md-gb-switch>` and `<md-gb-checkbox>`.
-- **`<md-slider>`** comes from the base `@material/web` slider, and
-  **`<md-dialog>`** from the base package is the shell for the Settings, Logs
-  and announcement dialogs.
+  cards, menus, badges and more. The app uses the gb button/icon-button styles
+  plus `<md-gb-switch>`, `<md-gb-checkbox>`, `<md-gb-card>` and `<md-gb-badge>`.
+- **`<md-slider>`** comes from the base `@material/web` slider,
+  **`<md-assist-chip>`** is the header metadata chip and the "What's new"
+  action, and **`<md-dialog>`** from the base package is the shell for the
+  Settings, Logs and announcement dialogs.
+- **Version status** in Settings is an M3 badge dot plus a label, not a
+  daisyUI badge: `md-gb-badge` is Material's dot/count badge (it has no label
+  variant), so the coloured dot carries the warning/success/neutral meaning
+  and the text stays plain. The actionable "What's new" item is a real
+  `<md-assist-chip>`.
 - **`<md-outlined-select>`** is deliberately not used: its menu renders in a
   shadow popup that does not reliably receive pointer clicks inside the
   dashboard's stacking contexts (keyboard selection works, mouse selection
