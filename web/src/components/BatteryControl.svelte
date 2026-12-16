@@ -147,7 +147,7 @@
     let socThresholdPct: number | undefined;
     let socChipBtn: HTMLElement | null = null;
     let socPopoverVisible = false;
-    let socInputEl: HTMLInputElement | null = null;
+    let socInputEl: HTMLElement | null = null;
     let rateEnabled: boolean = false;
 
     let healthInfoBtn: HTMLElement | null = null;
@@ -427,23 +427,24 @@
             >
                 <div class="opacity-70">≤ State of Charge (%)</div>
                 <div class="flex items-center gap-1">
-                    <input
+                    <md-outlined-text-field
                         bind:this={socInputEl}
-                        class="input input-xs input-bordered tabular-nums"
+                        class="w-28"
+                        label="SoC %"
                         type="number"
                         min="0"
                         max="100"
                         step="1"
-                        bind:value={socThresholdPct}
+                        value={socThresholdPct != null
+                            ? String(socThresholdPct)
+                            : ""}
                         on:change={(e) => {
-                            if (Number.isNaN(socThresholdPct)) {
-                                socThresholdPct = undefined;
-                            } else {
-                                socThresholdPct = Math.min(
-                                    100,
-                                    Math.max(0, Number(socThresholdPct)),
-                                );
-                            }
+                            const raw = e.currentTarget.value;
+                            const n = Number(raw);
+                            socThresholdPct =
+                                raw === "" || Number.isNaN(n)
+                                    ? undefined
+                                    : Math.min(100, Math.max(0, n));
                             rateLimitChange();
                         }}
                     />
