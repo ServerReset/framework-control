@@ -14,8 +14,7 @@
   let isOpen = false;
   let rootEl: HTMLDivElement;
   let menuEl: HTMLElement;
-  let alignEnd = true; // true → right aligned (`dropdown-end`), false → left aligned
-  let alignmentDone = false;
+  let alignEnd = true; // true → right aligned, false → left aligned
 
   function setSelected(item: string, checked: boolean) {
     const set = new Set(selected);
@@ -46,7 +45,10 @@
     isOpen = !isOpen;
     if (isOpen) {
       await tick();
+      menuEl?.showPopover?.();
       realignDropdown();
+    } else {
+      menuEl?.hidePopover?.();
     }
   }
 
@@ -54,6 +56,7 @@
     const path = (e.composedPath && e.composedPath()) || [];
     if (!path.includes(rootEl)) {
       isOpen = false;
+      menuEl?.hidePopover?.();
     }
   }
 
@@ -84,8 +87,6 @@
         alignEnd = false;
       }
     } catch {}
-
-    alignmentDone = true;
   }
 
   function selectAll(event?: Event) {
@@ -103,18 +104,19 @@
 
 <svelte:window
   on:click={onWindowClick}
-  on:keydown={(e) => e.key === "Escape" && (isOpen = false)}
+  on:keydown={(e) => {
+    if (e.key === "Escape" && isOpen) {
+      isOpen = false;
+      menuEl?.hidePopover?.();
+    }
+  }}
   on:resize={() => isOpen && realignDropdown()}
 />
 
-<div
-  class="dropdown dropdown-top"
-  class:dropdown-open={isOpen}
-  class:dropdown-end={alignEnd}
-  bind:this={rootEl}
->
+<div class="relative" bind:this={rootEl}>
   <button
     class="btn btn-xs btn-ghost gap-1"
+    style={`anchor-name: --ms-anchor-${instanceId}`}
     aria-haspopup="listbox"
     aria-expanded={isOpen}
     aria-controls={menuId}
@@ -144,8 +146,9 @@
     </svg>
   </button>
 
-  <div
-    class="dropdown-content p-2 bg-base-100 rounded-box w-64 max-h-60 overflow-y-auto overflow-x-hidden flex flex-col gap-1 border surface-border shadow-lg"
+  <md-gb-menu
+    popover="manual"
+    class="w-64 max-h-60 overflow-y-auto overflow-x-hidden"
     role="listbox"
     aria-multiselectable="true"
     aria-labelledby={buttonId}
@@ -154,10 +157,10 @@
     aria-hidden={!isOpen}
     inert={!isOpen ? true : undefined}
     tabindex="-1"
-    style={`visibility:${isOpen && alignmentDone ? "visible" : "hidden"};pointer-events:${isOpen ? "auto" : "none"}`}
+    style={`position-anchor: --ms-anchor-${instanceId}; position-area: block-start ${alignEnd ? "span-inline-end" : "span-inline-start"}; position-try-fallbacks: flip-inline, flip-block;`}
   >
     <div
-      class="flex items-center justify-between gap-2 sticky -top-2 md-surface-high z-10 -mx-2 -mt-2 px-2 pt-2 pb-2 mb-0 border-b surface-border"
+      class="flex items-center justify-between gap-2 sticky top-0 md-surface-high z-10 px-2 pt-2 pb-2 border-b surface-border"
     >
       <button
         type="button"
@@ -171,21 +174,23 @@
       >
     </div>
     {#each items as it (it)}
-      <label
-        class="label cursor-pointer items-center justify-between gap-2 w-full"
-        on:click={(e) => onRowClick(it, e)}
-      >
-        <span class="inline-flex items-center gap-2 min-w-0">
-          <md-gb-checkbox
-            checked={selectedSet.has(it)}
-            on:change={(e) => onCheckboxChange(it, e)}
-          ></md-gb-checkbox>
-          <span class="text-xs truncate" title={it}>{it}</span>
-        </span>
-        <span class="ml-2 text-xs whitespace-nowrap">
-          <slot name="itemRight" item={it} isSelected={selectedSet.has(it)} />
-        </span>
-      </label>
+      <md-gb-menu-item>
+        <label
+          class="label cursor-pointer items-center justify-between gap-2 w-full"
+          on:click={(e) => onRowClick(it, e)}
+        >
+          <span class="inline-flex items-center gap-2 min-w-0">
+            <md-gb-checkbox
+              checked={selectedSet.has(it)}
+              on:change={(e) => onCheckboxChange(it, e)}
+            ></md-gb-checkbox>
+            <span class="text-xs truncate" title={it}>{it}</span>
+          </span>
+          <span class="ml-2 text-xs whitespace-nowrap">
+            <slot name="itemRight" item={it} isSelected={selectedSet.has(it)} />
+          </span>
+        </label>
+      </md-gb-menu-item>
     {/each}
-  </div>
+  </md-gb-menu>
 </div>
