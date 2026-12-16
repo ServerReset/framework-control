@@ -2,6 +2,7 @@ import './app.css';
 import './lib/m3-vendor.css';
 import '@material/web/labs/gb/styles/m3.css';
 import '@material/web/labs/gb/components/switch/md-gb-switch.js';
+import '@material/web/labs/gb/components/checkbox/md-gb-checkbox.js';
 import '@material/web/slider/slider.js';
 import App from './App.svelte';
 import { OpenAPI } from './api';

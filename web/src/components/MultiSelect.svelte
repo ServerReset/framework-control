@@ -30,8 +30,16 @@
   $: selectedSet = new Set(selected);
 
   function onCheckboxChange(item: string, event: Event) {
-    const target = event.target as HTMLInputElement;
+    const target = event.currentTarget as HTMLInputElement;
     setSelected(item, !!target?.checked);
+  }
+
+  function onRowClick(item: string, event: MouseEvent) {
+    if ((event.target as HTMLElement).closest("md-gb-checkbox")) return;
+    // Keep the whole row clickable: the custom element does not get native
+    // label activation, so toggle it here instead.
+    event.preventDefault();
+    setSelected(item, !selectedSet.has(item));
   }
 
   async function onButtonClick() {
@@ -162,19 +170,16 @@
         on:click|stopPropagation={clearAll}>Clear</button
       >
     </div>
-    {#each items as it, i (it)}
+    {#each items as it (it)}
       <label
         class="label cursor-pointer items-center justify-between gap-2 w-full"
-        for={`ms-${instanceId}-${i}`}
+        on:click={(e) => onRowClick(it, e)}
       >
         <span class="inline-flex items-center gap-2 min-w-0">
-          <input
-            id={`ms-${instanceId}-${i}`}
-            type="checkbox"
-            class="checkbox checkbox-xs"
+          <md-gb-checkbox
             checked={selectedSet.has(it)}
             on:change={(e) => onCheckboxChange(it, e)}
-          />
+          ></md-gb-checkbox>
           <span class="text-xs truncate" title={it}>{it}</span>
         </span>
         <span class="ml-2 text-xs whitespace-nowrap">

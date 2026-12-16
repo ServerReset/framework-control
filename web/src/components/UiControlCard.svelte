@@ -111,7 +111,7 @@
     }
 
     function handleSelectChange(e: Event) {
-        value = (e.target as HTMLSelectElement).value;
+        value = (e.currentTarget as HTMLSelectElement).value;
         dispatch("change", { value, enabled });
     }
 

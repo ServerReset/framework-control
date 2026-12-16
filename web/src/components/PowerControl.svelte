@@ -46,6 +46,12 @@
     let errorMessage: string | null = null;
     let infoPoll: ReturnType<typeof setInterval> | null = null;
     let agreed = false;
+
+    function onAgreeLabelClick(event: MouseEvent) {
+        if ((event.target as HTMLElement).closest("md-gb-checkbox")) return;
+        event.preventDefault();
+        agreed = !agreed;
+    }
     let hasCheckedStatus: boolean = false;
 
     function defaultPowerConfig(): PowerConfig {
@@ -578,12 +584,14 @@
                 </li>
             </ul>
             <div class="mt-1 flex items-center justify-between">
-                <label class="label cursor-pointer justify-start gap-2">
-                    <input
-                        type="checkbox"
-                        class="checkbox checkbox-sm"
-                        bind:checked={agreed}
-                    />
+                <label
+                    class="label cursor-pointer justify-start gap-2"
+                    on:click={onAgreeLabelClick}
+                >
+                    <md-gb-checkbox
+                        checked={agreed}
+                        on:change={(e) => (agreed = e.currentTarget.checked)}
+                    ></md-gb-checkbox>
                     <span class="label-text text-sm"
                         >I agree to the above and <span class="text-primary"
                             >understand the risks!</span

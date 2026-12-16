@@ -7,9 +7,14 @@ the interactive controls come from Google's own Material Web components.
 ## Real Material components
 
 - **`@material/web` 2.5.0** is a dependency. Its `labs/gb` tree is the M3
-  Expressive implementation: buttons, icon buttons, switches, cards, menus and
-  more. The app uses the gb button/icon-button styles and `<md-gb-switch>`.
+  Expressive implementation: buttons, icon buttons, switches, checkboxes,
+  cards, menus and more. The app uses the gb button/icon-button styles plus
+  `<md-gb-switch>` and `<md-gb-checkbox>`.
 - **`<md-slider>`** comes from the base `@material/web` slider.
+- **`<md-outlined-select>`** is deliberately not used: its menu renders in a
+  shadow popup that does not reliably receive pointer clicks inside the
+  dashboard's stacking contexts (keyboard selection works, mouse selection
+  does not). The three select fields stay daisyUI and keep the M3 styling.
 - **`labs/gb/styles/m3.css`** supplies the official M3 system tokens
   (typescale, shape, elevation, motion). The app only overrides the colour
   roles, bridging them to the active daisyUI theme in `app.css`.
