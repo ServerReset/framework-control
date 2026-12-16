@@ -17,9 +17,10 @@ the interactive controls come from Google's own Material Web components.
   shadow popup that does not reliably receive pointer clicks inside the
   dashboard's stacking contexts (keyboard selection works, mouse selection
   does not). The three select fields stay daisyUI and keep the M3 styling.
-- **Menus**: the MultiSelect popup is a real `<md-gb-menu>` popover (CSS anchor
-  positioning, `showPopover()`/`hidePopover()`) with `<md-gb-menu-item>` rows.
-  `FanProfileMenu` still uses the daisyUI dropdown shell.
+- **Menus**: the MultiSelect and FanProfileMenu popups are real `<md-gb-menu>`
+  popovers (CSS anchor positioning, `showPopover()`/`hidePopover()`).
+  MultiSelect rows are `<md-gb-menu-item>`; FanProfileMenu keeps its custom
+  drag/rename rows slotted inside the menu surface.
 - **`labs/gb/styles/m3.css`** supplies the official M3 system tokens
   (typescale, shape, elevation, motion). The app only overrides the colour
   roles, bridging them to the active daisyUI theme in `app.css`.

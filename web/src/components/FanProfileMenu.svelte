@@ -28,6 +28,8 @@
 
     let isOpen = false;
     let rootEl: HTMLDivElement;
+    let menuEl: HTMLElement;
+    const anchorName = `--fan-profile-${uid().slice(0, 8)}`;
     let renamingId: string | null = null;
     let renameValue = "";
     let renameInput: HTMLInputElement;
@@ -47,6 +49,7 @@
     function close() {
         commitRename();
         isOpen = false;
+        menuEl?.hidePopover?.();
         confirmDeleteId = null;
         infoTipVisible = false;
     }
@@ -56,6 +59,7 @@
         const MENU_WIDTH = 256;
         alignEnd = rootEl.getBoundingClientRect().right - MENU_WIDTH >= 0;
         isOpen = true;
+        tick().then(() => menuEl?.showPopover?.());
     }
 
     function onWindowClick(e: MouseEvent) {
@@ -168,15 +172,11 @@
     on:keydown={(e) => e.key === "Escape" && isOpen && close()}
 />
 
-<div
-    class="dropdown"
-    class:dropdown-end={alignEnd}
-    class:dropdown-open={isOpen}
-    bind:this={rootEl}
->
+<div class="relative" bind:this={rootEl}>
     <button
         type="button"
         class="btn btn-xs border surface-border gap-1 flex-nowrap max-w-[8rem] font-normal"
+        style={`anchor-name: ${anchorName}`}
         aria-haspopup="menu"
         aria-expanded={isOpen}
         title={active
@@ -200,9 +200,12 @@
     </button>
 
     {#if isOpen}
-        <div
-            class="dropdown-content z-30 mt-1 p-2 w-64 max-w-[calc(100vw-2rem)] bg-base-100 rounded-box border surface-border shadow-lg flex flex-col gap-1 text-sm"
+        <md-gb-menu
+            popover="manual"
+            bind:this={menuEl}
+            class="z-30 w-64 max-w-[calc(100vw-2rem)] flex flex-col gap-1 text-sm"
             role="menu"
+            style={`position-anchor: ${anchorName}; position-area: block-end ${alignEnd ? "span-inline-end" : "span-inline-start"}; position-try-fallbacks: flip-inline, flip-block;`}
         >
             <div class="flex items-center gap-1 px-1 pb-1 text-xs">
                 <span class="opacity-60">Fan profiles</span>
@@ -375,7 +378,7 @@
                     </label>
                 {/each}
             </div>
-        </div>
+        </md-gb-menu>
         <div
             use:tooltip={{
                 anchor: infoBtn,
