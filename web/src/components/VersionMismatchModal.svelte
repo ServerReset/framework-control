@@ -6,7 +6,7 @@
     export let serviceLatest: string | null = null;
     export let apiOrigin: string = window.location.origin;
     export let repoUrl: string =
-        "https://github.com/ozturkkl/framework-control/releases";
+        "https://github.com/ServerReset/framework-control/releases";
 
     const appUrl = apiOrigin.replace(/\/$/, "");
 
@@ -22,12 +22,13 @@
         class="modal-box max-w-xl"
         role="dialog"
         aria-modal="true"
+        aria-labelledby="version-mismatch-title"
         tabindex="-1"
     >
         <div class="flex items-start gap-3">
             <Icon icon="mdi:alert" class="w-8 h-8 text-warning " />
             <div class="space-y-2">
-                <h3 class="font-bold text-lg">
+                <h3 id="version-mismatch-title" class="font-bold text-lg">
                     Please switch to the local app
                 </h3>
                 <p class="text-sm opacity-80">
@@ -50,7 +51,7 @@
                 Open local app
             </a>
             <a
-                class="btn btn-ghost"
+                class="btn btn-tonal"
                 href={repoUrl}
                 target="_blank"
                 rel="noreferrer noopener"
@@ -62,6 +63,3 @@
     </div>
     <div class="modal-backdrop"></div>
 </div>
-
-<style>
-</style>

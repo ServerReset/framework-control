@@ -229,12 +229,12 @@
                     </div>
                 {/if}
                 <pre
-                    class="text-xs bg-base-200 p-4 rounded-box font-mono whitespace-pre-wrap break-words">{@html processedLogs}</pre>
+                    class="text-xs md-surface-lowest p-4 rounded-box font-mono whitespace-pre-wrap break-words">{@html processedLogs}</pre>
             </div>
         {/if}
 
         <div class="modal-action mt-4">
-            <button class="btn btn-sm" on:click={close}>Close</button>
+            <button class="btn btn-sm btn-tonal" on:click={close}>Close</button>
         </div>
     </div>
     <button

@@ -3,7 +3,7 @@
     export let cliPresent: boolean = true;
     export let editing = false;
 
-    const repoLink = "https://github.com/ozturkkl/framework-control/tree/main";
+    const repoLink = "https://github.com/ServerReset/framework-control/tree/main";
     const MAIN_PAGE = `${import.meta.env.BASE_URL}assets/main-page.jpg`;
     const IMG_DESKTOP = `${import.meta.env.BASE_URL}assets/desktop.jpg`;
     const IMG_16 = `${import.meta.env.BASE_URL}assets/laptop-16.jpg`;
@@ -13,6 +13,7 @@
     import { DefaultService, type SystemInfo } from "../api";
     import { getScreenResolution } from "../lib/device";
     import Icon from "@iconify/svelte";
+    import { onDestroy } from "svelte";
     import SettingsModal from "./SettingsModal.svelte";
     import LogsModal from "./LogsModal.svelte";
     import DashboardLayoutMenu from "./DashboardLayoutMenu.svelte";
@@ -33,7 +34,21 @@
 
     async function copyInstallCommand() {
         try {
-            await navigator.clipboard.writeText(INSTALL_COMMAND);
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(INSTALL_COMMAND);
+            } else {
+                // The Clipboard API needs a secure context, but the local app
+                // can be opened over plain HTTP on a LAN address.
+                const area = document.createElement("textarea");
+                area.value = INSTALL_COMMAND;
+                area.setAttribute("readonly", "");
+                area.style.position = "fixed";
+                area.style.opacity = "0";
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand("copy");
+                area.remove();
+            }
             copySuccess = true;
             if (copyTimeout) clearTimeout(copyTimeout);
             copyTimeout = setTimeout(() => {
@@ -43,6 +58,10 @@
             console.error("Failed to copy:", err);
         }
     }
+
+    onDestroy(() => {
+        if (copyTimeout) clearTimeout(copyTimeout);
+    });
 
     let fetchedVersions = false;
     let displayTitle = "Your Laptop";
@@ -179,7 +198,7 @@
             <div
                 class="rounded-[1.75rem] overflow-hidden shadow-lg relative {healthy
                     ? 'hidden lg:block w-64 shrink-0'
-                    : 'w-1/2'}"
+                    : 'w-1/2 max-lg:mx-auto'}"
                 style="aspect-ratio: 3 / 2;"
             >
                 <img
@@ -324,7 +343,7 @@
                     {/if}
                     <hr class="my-2 border surface-border" />
                     {#if sys}
-                        <div class="flex flex-wrap gap-2">
+                        <div class="chip-row">
                             <div class={infoCardClass}>
                                 <Icon
                                     icon="lets-icons:cpu"

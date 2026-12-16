@@ -560,7 +560,7 @@
 				<g clip-path="url(#battery-plot-clip)">
 					{#each plotSeries as series (series.key)}
 						{#each series.segs as seg (seg[0]?.[0])}
-							<path d={buildPath(seg, series.yToPx, svgWidth, svgHeight)} fill="none" stroke={series.color} stroke-width="2" />
+							<path d={buildPath(seg, series.yToPx, svgWidth, svgHeight)} fill="none" stroke={series.color} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 						{/each}
 						{#each series.gaps as [a, b] (a[0])}
 							<path

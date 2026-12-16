@@ -3,7 +3,7 @@ import { readable } from 'svelte/store';
 // Served from the main branch so the announcement can change without a release.
 const FEED_URL =
 	(import.meta.env?.VITE_ANNOUNCEMENT_URL as string | undefined) ||
-	'https://raw.githubusercontent.com/ozturkkl/framework-control/main/ANNOUNCEMENT.md';
+	'https://raw.githubusercontent.com/ServerReset/framework-control/main/ANNOUNCEMENT.md';
 
 const IFRAME_SRC = /^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com)\/embed\//;
 

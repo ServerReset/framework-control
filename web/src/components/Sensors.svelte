@@ -136,7 +136,7 @@
         if (tMin == null || tMax == null) return [] as number[];
         const span = Math.max(1, tMax - tMin);
         const target = 6;
-    const stepCandidates = [5, 10, 15, 30, 60, 120, 300].map((s) => s * 1000);
+        const stepCandidates = [5, 10, 15, 30, 60, 120, 300].map((s) => s * 1000);
         const approx = span / target;
         let step = stepCandidates[0];
         for (const c of stepCandidates)
@@ -197,9 +197,9 @@
 
     async function fetchHistory() {
         try {
-            const data = await DefaultService.getThermalHistory();
-      let samples: Array<{ ts_ms: number; temps: Record<string, number> }> =
-        data || [];
+                  const data = await DefaultService.getThermalHistory();
+            let samples: Array<{ ts_ms: number; temps: Record<string, number> }> =
+                data || [];
             // Client-side window filtering
             const cutoff = Date.now() - windowSeconds * 1000;
             samples = samples.filter((s) => s.ts_ms >= cutoff);
@@ -207,7 +207,7 @@
             const ser: Record<string, Array<[number, number]>> = {};
             for (const s of samples) {
                 for (const [name, temp] of Object.entries(s.temps || {})) {
-          if (selectedSensors.length && !selectedSensors.includes(name))
+                    if (selectedSensors.length && !selectedSensors.includes(name))
                         continue;
                     if (!ser[name]) ser[name] = [];
                     ser[name].push([s.ts_ms, Number(temp)]);
@@ -349,6 +349,8 @@
                         fill="none"
                         stroke={hashColor(name)}
                         stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
                     />
                 {/each}
 

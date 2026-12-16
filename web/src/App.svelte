@@ -336,10 +336,19 @@
         {/if}
 
         {#if items.length === 0 && !editing}
-            <p class="text-sm opacity-70" role="status">
-                All panels are disabled. Use the layout button in the header to
-                enable them.
-            </p>
+            <div
+                class="card md-surface-container p-8 text-center"
+                role="status"
+            >
+                <Icon
+                    icon="mdi:view-dashboard-outline"
+                    class="w-10 h-10 mx-auto opacity-40"
+                />
+                <p class="text-sm opacity-70 mt-2">
+                    All panels are disabled. Use the layout button in the
+                    header to enable them.
+                </p>
+            </div>
         {/if}
 
         <section

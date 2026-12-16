@@ -48,7 +48,7 @@
 
 <div class="modal modal-open" use:portal>
     <form
-        class="modal-box max-w-2xl max-h-[min(80vh,60rem)] bg-base-200 p-0 flex flex-col overflow-hidden"
+        class="modal-box modal-box-flush max-w-2xl max-h-[min(80vh,60rem)] flex flex-col overflow-hidden"
         role="dialog"
         aria-modal="true"
         aria-label="Announcement"
@@ -71,14 +71,14 @@
                 <label class="label cursor-pointer gap-2 text-xs">
                     <input
                         type="checkbox"
-                        class="checkbox checkbox-xs"
+                        class="toggle toggle-xs"
                         bind:checked={hideFuture}
                     />
                     <span class="label-text">Don't show announcements in the future</span>
                 </label>
                 <button
                     type="submit"
-                    class="btn btn-sm bg-base-100 surface-border"
+                    class="btn btn-sm btn-tonal"
                     disabled={saving}
                 >
                     Close

@@ -58,7 +58,7 @@
         },
         { transform: "none" },
       ],
-      { duration: 200, easing: "ease" },
+      { duration: 320, easing: "cubic-bezier(0.2, 0, 0, 1)" },
     );
     void animation.finished.finally(() => {
       if (cardEl && !cardEl.getAnimations().length) cardEl.style.zIndex = "";
@@ -86,7 +86,7 @@
   {#if isExpanded}
     <button
       type="button"
-      class="fixed inset-0 z-40 bg-black/50"
+      class="fixed inset-0 z-40 bg-black/32 backdrop-blur-[2px]"
       aria-label="Close overlay"
       transition:fade={{ duration: 150 }}
       on:click={() => setExpanded(false)}

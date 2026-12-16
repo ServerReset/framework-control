@@ -1212,6 +1212,8 @@
                         fill="none"
                         stroke="oklch(var(--p))"
                         stroke-width="2.25"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
                     />
 
                     <!-- points -->

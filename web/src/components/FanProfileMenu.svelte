@@ -2,6 +2,7 @@
     import Icon from "@iconify/svelte";
     import { tick } from "svelte";
     import { tooltip } from "../lib/tooltip";
+    import { uid } from "../lib/utils";
     import type {
         FanControlConfig,
         FanControlPatch,
@@ -74,7 +75,7 @@
     }
 
     async function createProfile() {
-        const id = crypto.randomUUID().slice(0, 8);
+        const id = uid().slice(0, 8);
         let created: FanProfile | undefined;
         await update((fan) => {
             const source = fan.profiles.find(

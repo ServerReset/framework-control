@@ -177,11 +177,13 @@
 	}
 </script>
 
-<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-	<div class="card bg-base-100 p-5 w-[460px] shadow-xl">
+<div
+	class="fixed inset-0 z-50 flex items-center justify-center bg-black/32 backdrop-blur-[2px]"
+>
+	<div class="card bg-base-100 p-5 w-[460px] max-w-[92vw] shadow-xl">
 		{#if !hasStarted}
 			<div class="space-y-3">
-				<div class="font-semibold">Calibrate to enable Live RPM</div>
+				<div class="text-lg font-semibold tracking-tight">Calibrate to enable Live RPM</div>
 				<div class="text-sm opacity-80">
 					To display the live RPM overlay accurately, we need to measure how each fan's speed (RPM) maps to
 					duty percentage. This takes about a minute and will briefly spin the fans at different speeds.
@@ -191,13 +193,13 @@
 					<li>You can cancel at any time.</li>
 				</ul>
 				<div class="mt-4 flex items-center justify-end gap-2">
-					<button class="btn btn-sm" on:click={() => dispatch('cancel')}>Cancel</button>
+					<button class="btn btn-sm btn-tonal" on:click={() => dispatch('cancel')}>Cancel</button>
 					<button class="btn btn-sm btn-primary" on:click={onStart}> Start calibration </button>
 				</div>
 			</div>
 		{:else}
 			<div class="flex items-center justify-between mb-2">
-				<div class="font-semibold">Calibrating fans</div>
+				<div class="text-lg font-semibold tracking-tight">Calibrating fans</div>
 			</div>
 			<div class="text-sm opacity-80 mb-3">
 				{info}
@@ -205,7 +207,7 @@
 			</div>
 			<progress class="progress w-full" value={$animatedProgress} max="100"></progress>
 			<div class="mt-3 flex items-center justify-end gap-2">
-				<button class="btn btn-sm" on:click={cancel}>Cancel</button>
+				<button class="btn btn-sm btn-tonal" on:click={cancel}>Cancel</button>
 			</div>
 		{/if}
 	</div>

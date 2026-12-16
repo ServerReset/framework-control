@@ -1,11 +1,12 @@
 <script lang="ts">
   import { createEventDispatcher, tick } from "svelte";
+  import { uid } from "../lib/utils";
 
   export let items: string[] = [];
   export let selected: string[] = [];
   export let label: string = "Select";
   // Unique prefix per component instance to avoid ID collisions across multiple MultiSelects
-  const instanceId = crypto.randomUUID();
+  const instanceId = uid();
   const buttonId = `ms-btn-${instanceId}`;
   const menuId = `ms-menu-${instanceId}`;
 
@@ -147,7 +148,7 @@
     style={`visibility:${isOpen && alignmentDone ? "visible" : "hidden"};pointer-events:${isOpen ? "auto" : "none"}`}
   >
     <div
-      class="flex items-center justify-between gap-2 sticky -top-2 bg-base-100 z-10 -mx-2 -mt-2 px-2 pt-2 pb-2 mb-0 border-b surface-border"
+      class="flex items-center justify-between gap-2 sticky -top-2 md-surface-high z-10 -mx-2 -mt-2 px-2 pt-2 pb-2 mb-0 border-b surface-border"
     >
       <button
         type="button"

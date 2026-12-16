@@ -299,6 +299,37 @@ body {
 	min-height: 0;
 	color: var(--md-primary);
 }
+.btn-tonal {
+	background: var(--md-secondary-container);
+	color: var(--md-on-secondary-container);
+}
+.btn-tonal:hover {
+	background: color-mix(in oklab, var(--md-secondary-container) 88%, var(--md-on-secondary-container));
+	box-shadow: var(--md-elev-1);
+}
+.btn-elevated {
+	background: var(--md-surface-container-low);
+	color: var(--md-primary);
+	box-shadow: var(--md-elev-1);
+}
+.btn-elevated:hover {
+	background: color-mix(in oklab, var(--md-surface-container-low) 92%, var(--md-primary));
+	box-shadow: var(--md-elev-2);
+}
+.btn-outlined {
+	background: transparent;
+	border: 1px solid var(--md-outline);
+	color: var(--md-primary);
+}
+.btn-outlined:hover {
+	background: color-mix(in oklab, var(--md-primary) 8%, transparent);
+}
+/* Segmented control: the selected segment is tonal, not filled with primary. */
+input.btn[type='radio']:checked,
+input.btn[type='checkbox']:checked {
+	background: var(--md-secondary-container);
+	color: var(--md-on-secondary-container);
+}
 
 /* Card -------------------------------------------------------------------- */
 .card {
@@ -329,6 +360,9 @@ body {
 	box-shadow: var(--md-elev-3);
 	padding: 1.5rem;
 	animation: md-dialog-in var(--md-dur-long) var(--md-ease-expressive);
+}
+.modal-box-flush {
+	padding: 0;
 }
 .modal-backdrop {
 	background: rgb(0 0 0 / 0.32);
@@ -540,6 +574,46 @@ body {
 }
 
 /* Small expressive utilities ---------------------------------------------- */
+.chip-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+@media (max-width: 1023px) {
+	/* Keep the header compact: one swipeable row instead of five wrapped rows. */
+	.chip-row {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		padding-bottom: 0.25rem;
+		scrollbar-width: none;
+	}
+	.chip-row::-webkit-scrollbar {
+		display: none;
+	}
+}
+.md-surface {
+	background-color: var(--md-surface);
+}
+.md-surface-lowest {
+	background-color: var(--md-surface-container-lowest);
+}
+.md-surface-low {
+	background-color: var(--md-surface-container-low);
+}
+.md-surface-container {
+	background-color: var(--md-surface-container);
+}
+.md-surface-high {
+	background-color: var(--md-surface-container-high);
+}
+.md-surface-highest {
+	background-color: var(--md-surface-container-highest);
+}
+.md-selected {
+	background-color: var(--md-secondary-container);
+	color: var(--md-on-secondary-container);
+}
+
 .md-chip {
 	display: inline-flex;
 	align-items: center;
@@ -553,6 +627,9 @@ body {
 	font-size: 0.75rem;
 	font-weight: 600;
 	white-space: nowrap;
+}
+.md-chip:hover {
+	background: color-mix(in oklab, var(--md-surface-container-high) 92%, var(--md-on-surface));
 }
 
 .md-icon-button {

@@ -42,15 +42,12 @@
 
     // Theme handling (DaisyUI)
     let theme: string = themes.current;
-    async function onThemeChange(event: Event) {
-        const target = event.currentTarget as HTMLSelectElement;
-        theme = themes.apply(target?.value ?? theme);
+    async function selectTheme(value: string) {
+        theme = themes.apply(value);
         localStorage.setItem("fc_theme", theme);
         // Persist to backend for cross-client consistency
         try {
-            await patch({
-                ui: { theme },
-            });
+            await patch({ ui: { theme } });
         } catch {
             // non-fatal; leave localStorage applied
         }
@@ -65,11 +62,6 @@
             currentVersion = data.current_version?.toString().trim();
             latestVersion = data.latest_version?.toString().trim();
             updatesEnabled = data.updates_enabled !== false;
-            console.debug("[SettingsModal] checkUpdate result", {
-                currentVersion,
-                latestVersion,
-                updatesPaused,
-            });
             errorMessage = null;
         } catch {
             errorMessage = "Failed to check for updates!";
@@ -147,7 +139,6 @@
         if (typeof window !== "undefined") {
             window.dispatchEvent(new Event("fc_updates_paused_changed"));
         }
-        console.debug("[SettingsModal] unpaused", { updatesPaused });
         await checkUpdate();
     }
 
@@ -246,32 +237,42 @@
             : false;
 
     $: isPaused = updatesPaused;
-    $: console.debug("[SettingsModal] reactive", {
-        isPaused,
-        newVersionAvailable,
-        currentVersion,
-        latestVersion,
-        isChecking,
-    });
 </script>
 
 <svelte:window on:keydown={onWindowKeydown} />
 
 <div class="modal modal-open" use:portal>
     <div
-        class="modal-box max-w-2xl bg-base-200"
+        class="modal-box max-w-2xl"
         role="dialog"
         aria-modal="true"
         aria-labelledby="settings-modal-title"
         tabindex="-1"
     >
-        <h3 id="settings-modal-title" class="font-bold text-lg">Settings</h3>
+        <div class="flex items-center justify-between gap-2">
+            <h3
+                id="settings-modal-title"
+                class="font-semibold text-xl tracking-tight"
+            >
+                Settings
+            </h3>
+            <button
+                class="btn btn-sm btn-ghost btn-circle"
+                aria-label="Close settings"
+                on:click={close}
+            >
+                <Icon icon="mdi:close" class="w-5 h-5" />
+            </button>
+        </div>
         <div class="divider mt-2 mb-4"></div>
         <div class="space-y-4">
             <section class="flex flex-wrap items-center gap-4">
                 <div class="grow space-y-1">
                     <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <h4 class="font-semibold">Updates</h4>
+                        <h4 class="font-semibold flex items-center gap-2">
+                            <Icon icon="mdi:update" class="w-4 h-4 text-primary" />
+                            Updates
+                        </h4>
                         {#if isPaused}
                             <div class="badge badge-neutral badge-sm gap-1">
                                 <Icon icon="mdi:pause-circle" class="w-3 h-3" />
@@ -399,28 +400,80 @@
                 </div>
             </section>
             <div class="divider opacity-80"></div>
-            <section class="flex items-center justify-between gap-4">
+            <section class="space-y-3">
                 <div>
-                    <h4 class="font-semibold">Theme</h4>
-                    <p class="text-xs opacity-70">Choose a look and feel</p>
+                    <h4 class="font-semibold flex items-center gap-2">
+                        <Icon
+                            icon="mdi:palette-outline"
+                            class="w-4 h-4 text-primary"
+                        />
+                        Theme
+                    </h4>
+                    <p class="text-xs opacity-70">
+                        Choose a look and feel · every theme uses the M3
+                        Expressive shape and motion system
+                    </p>
                 </div>
-                <div class="flex items-center gap-2">
-                    <select
-                        class="select select-sm surface-border"
-                        bind:value={theme}
-                        on:change={onThemeChange}
-                        aria-label="Select theme"
-                    >
-                        {#each themes.options as option (option.value)}
-                            <option value={option.value}>{option.label}</option>
-                        {/each}
-                    </select>
+                <div
+                    class="grid grid-cols-2 gap-2 sm:grid-cols-4"
+                    role="group"
+                    aria-label="Select theme"
+                >
+                    {#each themes.options as option (option.value)}
+                        {@const selected =
+                            themes.normalize(theme) === option.value}
+                        <button
+                            type="button"
+                            aria-pressed={selected}
+                            class="rounded-2xl border p-2 text-left transition-all duration-200 hover:shadow-md active:scale-[0.98] {selected
+                                ? 'border-primary'
+                                : 'border-base-content/10'}"
+                            on:click={() => selectTheme(option.value)}
+                        >
+                            <div
+                                class="h-9 overflow-hidden rounded-xl flex bg-base-100"
+                                data-theme={option.value === "system"
+                                    ? undefined
+                                    : option.value}
+                            >
+                                <span class="flex-1 bg-primary"></span>
+                                <span class="flex-1 bg-base-100"></span>
+                                <span class="flex-1 bg-base-200"></span>
+                                <span
+                                    class="w-2 bg-secondary"
+                                    aria-hidden="true"
+                                ></span>
+                                <span
+                                    class="w-2 bg-success"
+                                    aria-hidden="true"
+                                ></span>
+                                <span
+                                    class="w-2 bg-error"
+                                    aria-hidden="true"
+                                ></span>
+                            </div>
+                            <div class="mt-1 flex items-center gap-1">
+                                {#if selected}
+                                    <Icon
+                                        icon="mdi:check-circle"
+                                        class="w-3 h-3 text-primary"
+                                    />
+                                {/if}
+                                <span class="truncate text-[11px] font-medium"
+                                    >{option.label}</span
+                                >
+                            </div>
+                        </button>
+                    {/each}
                 </div>
             </section>
             <div class="divider opacity-80"></div>
             <section class="flex items-center justify-between gap-4">
                 <div>
-                    <h4 class="font-semibold">framework_tool Version</h4>
+                    <h4 class="font-semibold flex items-center gap-2">
+                        <Icon icon="mdi:console" class="w-4 h-4 text-primary" />
+                        framework_tool Version
+                    </h4>
                     <p class="text-xs opacity-70">
                         Selecting a version installs and switches to it
                     </p>
@@ -455,7 +508,11 @@
             <div class="divider opacity-80"></div>
             <section class="flex items-center justify-between gap-4">
                 <div>
-                    <h4 class="font-semibold">
+                    <h4 class="font-semibold flex items-center gap-2">
+                        <Icon
+                            icon="mdi:monitor-dashboard"
+                            class="w-4 h-4 text-primary"
+                        />
                         {isLinux() ? "Desktop Entry" : "Desktop Shortcuts"}
                     </h4>
                     <p class="text-xs opacity-70">
@@ -469,12 +526,18 @@
             <div class="divider opacity-80"></div>
             <section class="flex items-center justify-between gap-4">
                 <div>
-                    <h4 class="font-semibold">Logs</h4>
+                    <h4 class="font-semibold flex items-center gap-2">
+                        <Icon
+                            icon="mdi:text-box-search-outline"
+                            class="w-4 h-4 text-primary"
+                        />
+                        Logs
+                    </h4>
                     <p class="text-xs opacity-70">
                         View recent service logs for troubleshooting
                     </p>
                 </div>
-                <button class="btn btn-sm bg-base-100 surface-border" on:click={() => (showLogs = true)}>
+                <button class="btn btn-sm btn-tonal" on:click={() => (showLogs = true)}>
                     <Icon icon="mdi:text-box-search-outline" class="w-4 h-4" />
                     View Logs
                 </button>
@@ -482,14 +545,17 @@
             <div class="divider opacity-80"></div>
             <section class="flex items-center justify-between gap-4">
                 <div>
-                    <h4 class="font-semibold">Support the Project</h4>
+                    <h4 class="font-semibold flex items-center gap-2">
+                        <Icon icon="mdi:heart-outline" class="w-4 h-4 text-primary" />
+                        Support the Project
+                    </h4>
                     <p class="text-xs opacity-70">
                         Framework Control is free and open source. If it's useful
                         to you, consider supporting its development
                     </p>
                 </div>
                 <a
-                    class="btn btn-sm bg-base-100 surface-border"
+                    class="btn btn-sm btn-tonal"
                     href="https://github.com/sponsors/ozturkkl"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -499,8 +565,10 @@
                 </a>
             </section>
         </div>
-        <div class="modal-action sticky -bottom-6 z-10 bg-base-200 border-t surface-border mt-4 py-6 -mb-6">
-            <button class="btn btn-sm bg-base-100 surface-border" on:click={close}>Close</button>
+        <div
+            class="modal-action sticky -bottom-6 z-10 md-surface-high border-t surface-border mt-4 py-6 -mb-6"
+        >
+            <button class="btn btn-sm btn-tonal" on:click={close}>Close</button>
         </div>
     </div>
     <button

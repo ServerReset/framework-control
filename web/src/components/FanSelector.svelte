@@ -1,6 +1,7 @@
 <script lang="ts">
     import { createEventDispatcher, tick } from "svelte";
     import Icon from "@iconify/svelte";
+    import { uid } from "../lib/utils";
 
     export let activeFan: "all" | number = "all";
     export let fanLabels: string[] = [];
@@ -11,7 +12,7 @@
         clear: number;
     }>();
 
-    const instanceId = crypto.randomUUID();
+    const instanceId = uid();
     const buttonId = `fan-sel-btn-${instanceId}`;
     const menuId = `fan-sel-menu-${instanceId}`;
 
@@ -122,7 +123,7 @@
     {#if isOpen}
         <div
             bind:this={menuEl}
-            class="absolute left-0 top-full mt-1 p-0.5 bg-base-100 rounded-box w-max min-w-full border surface-border shadow-lg"
+            class="absolute left-0 top-full mt-1 p-0.5 md-surface-high rounded-box w-max min-w-full border surface-border shadow-lg"
             role="menu"
             aria-labelledby={buttonId}
             id={menuId}
@@ -131,14 +132,14 @@
                 type="button"
                 role="menuitemradio"
                 aria-checked={activeFan === "all"}
-                class={`flex items-center w-full h-6 px-2 rounded-btn text-xs text-left ${activeFan === "all" ? "bg-neutral text-neutral-content" : "hover:bg-base-content/10"}`}
+                class={`flex items-center w-full h-6 px-2 rounded-btn text-xs text-left ${activeFan === "all" ? "md-selected" : "hover:bg-base-content/10"}`}
                 on:click={() => choose("all")}
             >
                 All fans
             </button>
             {#each fanLabels as label, i (i)}
                 <div
-                    class={`flex items-center h-6 rounded-btn ${activeFan === i ? "bg-neutral text-neutral-content" : "hover:bg-base-content/10"}`}
+                    class={`flex items-center h-6 rounded-btn ${activeFan === i ? "md-selected" : "hover:bg-base-content/10"}`}
                     role="none"
                 >
                     <button

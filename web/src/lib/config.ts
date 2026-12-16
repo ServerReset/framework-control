@@ -1,7 +1,8 @@
 import { get, writable } from 'svelte/store';
 import { DefaultService, OpenAPI, type Config, type FanProfile, type PartialConfig } from '../api';
+import { uid } from './utils';
 
-const CLIENT_ID = crypto.randomUUID();
+const CLIENT_ID = uid();
 
 type ConfigState = {
 	config: Config | null;

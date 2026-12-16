@@ -23,13 +23,13 @@ function radius(value) {
 }
 
 const LIGHT_STATES = {
-	'info': '#0369A1',
+	'info': '#006A6A',
 	'info-content': '#FFFFFF',
-	'success': '#17B84C',
+	'success': '#386A20',
 	'success-content': '#FFFFFF',
-	'warning': '#C06D00',
+	'warning': '#7A5900',
 	'warning-content': '#FFFFFF',
-	'error': '#CF544B',
+	'error': '#BA1A1A',
 	'error-content': '#FFFFFF',
 };
 

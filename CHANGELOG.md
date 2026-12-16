@@ -1,6 +1,8 @@
 # Unreleased
 
-- **Material 3 Expressive UI**: The web UI now follows Google's Material 3 Expressive design language. M3 colour roles are derived from every daisyUI theme (with warm tonal palettes for Light and Dark), plus pill buttons, 28px cards and dialogs, M3 switches, sliders, chips and state layers, Roboto Flex typography, and springy motion on controls and dashboard reordering. The device header was reorganised around an M3 status pill and icon buttons.
+- **Material 3 Expressive UI**: The web UI now follows Google's Material 3 Expressive design language. M3 colour roles are derived from every daisyUI theme (with warm tonal palettes for Light and Dark), plus pill buttons, 28px cards and dialogs, M3 switches, sliders, chips and state layers, Roboto Flex typography, and springy motion on controls and dashboard reordering. The device header was reorganised around an M3 status pill and icon buttons, and the theme picker is now a grid of live theme previews.
+- **Accessibility**: Light-theme status colours were retuned to M3 tones so success/warning/error badges pass AA contrast, and every control keeps a visible M3 focus ring.
+- **Cleanup**: Copy-to-clipboard and generated element ids now work when the app is opened over plain HTTP on the LAN (non-secure context), and the Settings modal no longer emits debug chatter.
 - **RAM display**: Memory now snaps to 8 GB module increments, so firmware-reserved memory no longer shows 64 GB of installed RAM as 62 GB.
 
 ## 0.5.5 - 2026-10-15

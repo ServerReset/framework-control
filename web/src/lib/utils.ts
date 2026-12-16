@@ -1,3 +1,11 @@
+export function uid(prefix = ''): string {
+	// crypto.randomUUID only exists in secure contexts; the local service can be
+	// opened over plain HTTP on a LAN address, so fall back to a random id.
+	const id =
+		globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+	return prefix ? `${prefix}-${id}` : id;
+}
+
 export function throttleDebounce<Args extends unknown[], R>(
 	func: (...args: Args) => R,
 	limit: number,
