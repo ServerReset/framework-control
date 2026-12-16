@@ -144,6 +144,7 @@
     id={menuId}
     bind:this={menuEl}
     aria-hidden={!isOpen}
+    inert={!isOpen ? true : undefined}
     tabindex="-1"
     style={`visibility:${isOpen && alignmentDone ? "visible" : "hidden"};pointer-events:${isOpen ? "auto" : "none"}`}
   >

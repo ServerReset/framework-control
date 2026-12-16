@@ -98,6 +98,7 @@
         "battery",
     ];
     let pollId: ReturnType<typeof setInterval> | null = null;
+    let healthPollInFlight = false;
 
     const apiOrigin = new URL(OpenAPI.BASE || "/api", window.location.href)
         .origin;
@@ -159,6 +160,8 @@
     });
 
     async function pollHealthOnce() {
+        if (healthPollInFlight) return;
+        healthPollInFlight = true;
         try {
             const res = await DefaultService.health();
             healthy = true;
@@ -166,6 +169,8 @@
         } catch {
             healthy = false;
             editing = false;
+        } finally {
+            healthPollInFlight = false;
         }
     }
 
