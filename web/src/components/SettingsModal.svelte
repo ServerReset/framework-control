@@ -29,7 +29,11 @@
     let latestVersion: string;
     let newVersionAvailable: boolean = false;
 
+    type M3Switch = HTMLElement & { selected: boolean };
     let autoInstall: boolean = false;
+    let autoInstallSwitch: M3Switch | null = null;
+    $: if (autoInstallSwitch && autoInstallSwitch.selected !== autoInstall)
+        autoInstallSwitch.selected = autoInstall;
     let updatesPaused: boolean =
         localStorage.getItem("fc_updates_paused") === "1";
 
@@ -93,8 +97,8 @@
     }
 
     async function onToggleAutoInstall(event: Event) {
-        const target = event.currentTarget as HTMLInputElement | null;
-        const nextValue = target?.checked ?? autoInstall;
+        const target = event.currentTarget as M3Switch | null;
+        const nextValue = target?.selected ?? autoInstall;
         const previousValue = !nextValue;
         try {
             await patch({
@@ -388,13 +392,12 @@
                             <span class="label-text" class:opacity-50={isPaused}
                                 >Automatically keep up to date</span
                             >
-                            <input
-                                type="checkbox"
-                                class="toggle toggle-xs"
-                                bind:checked={autoInstall}
+                            <md-gb-switch
+                                bind:this={autoInstallSwitch}
+                                aria-label="Automatically keep up to date"
                                 disabled={isPaused || applying}
                                 on:change={onToggleAutoInstall}
-                            />
+                            ></md-gb-switch>
                         </label>
                     {/if}
                 </div>

@@ -11,8 +11,15 @@
 
     let formEl: HTMLFormElement;
     let hideFuture = !!$configStore.config?.ui?.announcements?.disabled;
+    type M3Switch = HTMLElement & { selected: boolean };
+    let hideSwitch: M3Switch | null = null;
+    $: if (hideSwitch && hideSwitch.selected !== hideFuture) hideSwitch.selected = hideFuture;
     let saving = false;
     let errorMessage: string | null = null;
+
+    function onHideChange(e: Event) {
+        hideFuture = (e.currentTarget as M3Switch).selected;
+    }
 
     async function dismiss() {
         if (saving || !formEl.reportValidity()) return;
@@ -69,11 +76,11 @@
             {/if}
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <label class="label cursor-pointer gap-2 text-xs">
-                    <input
-                        type="checkbox"
-                        class="toggle toggle-xs"
-                        bind:checked={hideFuture}
-                    />
+                    <md-gb-switch
+                        bind:this={hideSwitch}
+                        aria-label="Don't show announcements in the future"
+                        on:change={onHideChange}
+                    ></md-gb-switch>
                     <span class="label-text">Don't show announcements in the future</span>
                 </label>
                 <button

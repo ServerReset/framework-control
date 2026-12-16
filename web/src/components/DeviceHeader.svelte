@@ -309,7 +309,7 @@
                             </div>
                             <DashboardLayoutMenu {editing} on:toggleEdit />
                             <button
-                                class="md-icon-button relative"
+                                class="icon-btn icon-btn-standard icon-btn-sm relative"
                                 aria-label="Open settings"
                                 on:click={() => (showSettings = true)}
                             >
@@ -321,7 +321,7 @@
                                 {/if}
                             </button>
                             <a
-                                class="md-icon-button"
+                                class="icon-btn icon-btn-standard icon-btn-sm"
                                 href={repoLink}
                                 target="_blank"
                                 rel="noreferrer noopener"
@@ -516,13 +516,13 @@
                                 class="flex items-center gap-6 lg:gap-4 flex-wrap"
                             >
                                 <a
-                                    class="btn btn-primary btn-lg px-6"
+                                    class="btn btn-primary btn-md px-6"
                                     href={platformInstallerUrl ||
                                         "https://github.com/ozturkkl/framework-control"}
                                     >Download Service</a
                                 >
                                 <a
-                                    class="btn btn-ghost btn-lg px-4"
+                                    class="btn btn-ghost btn-md px-4"
                                     href={repoLink}
                                     target="_blank"
                                     rel="noreferrer noopener"

@@ -15,8 +15,8 @@
 
 <button
     type="button"
-    class="btn btn-ghost btn-sm mr-0"
-    class:btn-active={editing}
+    class="icon-btn icon-btn-standard icon-btn-sm"
+    class:icon-btn-selected={editing}
     aria-label={triggerLabel}
     aria-pressed={editing}
     title={triggerLabel}

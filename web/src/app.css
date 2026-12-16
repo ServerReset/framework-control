@@ -109,6 +109,49 @@ body {
 	--md-inverse-surface: oklch(var(--bc));
 	--md-inverse-on-surface: oklch(var(--b2));
 	--md-scrim: #000;
+
+	/* Bridge to @material/web's official M3 token names (labs/gb styles). */
+	--md-sys-color-primary: oklch(var(--p));
+	--md-sys-color-on-primary: oklch(var(--pc));
+	--md-sys-color-primary-container: var(--md-primary-container);
+	--md-sys-color-on-primary-container: var(--md-on-primary-container);
+	--md-sys-color-secondary: oklch(var(--s));
+	--md-sys-color-on-secondary: oklch(var(--sc));
+	--md-sys-color-secondary-container: var(--md-secondary-container);
+	--md-sys-color-on-secondary-container: var(--md-on-secondary-container);
+	--md-sys-color-tertiary: oklch(var(--a));
+	--md-sys-color-on-tertiary: oklch(var(--ac));
+	--md-sys-color-tertiary-container: var(--md-tertiary-container);
+	--md-sys-color-on-tertiary-container: var(--md-on-tertiary-container);
+	--md-sys-color-error: oklch(var(--er));
+	--md-sys-color-on-error: oklch(var(--erc));
+	--md-sys-color-error-container: var(--md-error-container);
+	--md-sys-color-on-error-container: var(--md-on-error-container);
+	--md-sys-color-surface: var(--md-surface);
+	--md-sys-color-on-surface: var(--md-on-surface);
+	--md-sys-color-surface-variant: var(--md-surface-container-highest);
+	--md-sys-color-on-surface-variant: var(--md-on-surface-variant);
+	--md-sys-color-surface-dim: var(--md-surface-dim);
+	--md-sys-color-surface-bright: var(--md-surface-bright);
+	--md-sys-color-surface-container-lowest: var(
+		--md-surface-container-lowest
+	);
+	--md-sys-color-surface-container-low: var(--md-surface-container-low);
+	--md-sys-color-surface-container: var(--md-surface-container);
+	--md-sys-color-surface-container-high: var(--md-surface-container-high);
+	--md-sys-color-surface-container-highest: var(
+		--md-surface-container-highest
+	);
+	--md-sys-color-outline: var(--md-outline);
+	--md-sys-color-outline-variant: var(--md-outline-variant);
+	--md-sys-color-inverse-surface: var(--md-inverse-surface);
+	--md-sys-color-inverse-on-surface: var(--md-inverse-on-surface);
+	--md-sys-color-inverse-primary: oklch(var(--p));
+	--md-sys-color-shadow: #000;
+	--md-sys-color-scrim: #000;
+	--md-sys-color-background: var(--md-surface);
+	--md-sys-color-on-background: var(--md-on-surface);
+	--md-sys-color-surface-tint: oklch(var(--p));
 }
 
 /* =========================================================================
@@ -241,106 +284,140 @@ body {
    still be used deliberately for one-off colour overrides)
    ========================================================================= */
 
-/* Button ------------------------------------------------------------------ */
+/* Button ------------------------------------------------------------------
+   Base metrics, shape morph and colour come from @material/web's M3
+   Expressive stylesheet (labs/gb). These rules map the app's daisyUI variant
+   classes onto M3 component tokens and add the state layer the ripple would
+   provide in the custom element. */
 .btn {
-	border-radius: var(--md-corner-full);
-	font-weight: 600;
-	letter-spacing: 0.15px;
-	min-height: 2.5rem;
-	padding-inline: 1.15rem;
-	border-width: 0;
-	box-shadow: none;
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	height: auto;
 	transition:
+		border-radius 350ms cubic-bezier(0.42, 1.67, 0.21, 0.9),
 		background-color var(--md-dur-short) var(--md-ease-standard),
-		color var(--md-dur-short) var(--md-ease-standard),
-		box-shadow var(--md-dur-medium) var(--md-ease-standard),
-		transform var(--md-dur-medium) var(--md-ease-expressive);
+		color var(--md-dur-short) var(--md-ease-standard);
 }
-.btn:active:not(:disabled) {
-	transform: scale(0.96);
+/* Default size when no M3 size class is present. */
+.btn:not(.btn-xs):not(.btn-sm):not(.btn-md):not(.btn-lg):not(.btn-xl) {
+	--container-height: 40px;
+	--leading-space: 16px;
+	--trailing-space: 16px;
 }
-.btn > * {
-	transition: transform var(--md-dur-medium) var(--md-ease-expressive);
+/* State layer (stands in for md-ripple). ::after is used by daisyUI to render
+   the label of `input.btn`, so the overlay lives on ::before. */
+.btn::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	background: currentColor;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity var(--md-dur-short) var(--md-ease-standard);
 }
-.btn:hover > * {
-	transform: scale(1.06);
+.btn:not(:disabled):hover::before {
+	opacity: 0.08;
 }
-.btn-ghost,
-.btn-outline {
-	border-radius: var(--md-corner-full);
+.btn:not(:disabled):active::before {
+	opacity: 0.1;
 }
-.btn-ghost:hover {
-	background: color-mix(in oklab, var(--md-on-surface) 8%, transparent);
+.btn.btn-ghost,
+.btn.btn-outline {
+	--container-color: transparent;
+	--label-text-color: var(--md-sys-color-primary);
+	--icon-color: var(--md-sys-color-primary);
 }
-.btn-primary {
-	background: var(--md-primary);
-	color: var(--md-on-primary);
+.btn.btn-outline {
+	--outline-color: var(--md-sys-color-outline);
+	--outline-width: 1px;
 }
-.btn-primary:hover {
-	background: color-mix(in oklab, var(--md-primary) 90%, var(--md-on-primary));
-	box-shadow: var(--md-elev-1);
+.btn.btn-primary {
+	--container-color: var(--md-sys-color-primary);
+	--label-text-color: var(--md-sys-color-on-primary);
+	--icon-color: var(--md-sys-color-on-primary);
 }
-.btn-sm {
-	min-height: 2rem;
-	padding-inline: 0.85rem;
-	font-size: 0.8rem;
+.btn.btn-secondary {
+	--container-color: var(--md-sys-color-secondary);
+	--label-text-color: var(--md-sys-color-on-secondary);
+	--icon-color: var(--md-sys-color-on-secondary);
 }
-.btn-xs {
-	min-height: 1.65rem;
-	padding-inline: 0.65rem;
-	font-size: 0.72rem;
+.btn.btn-accent {
+	--container-color: var(--md-sys-color-tertiary);
+	--label-text-color: var(--md-sys-color-on-tertiary);
+	--icon-color: var(--md-sys-color-on-tertiary);
 }
-.btn-circle,
-.btn-square {
+.btn.btn-neutral {
+	--container-color: var(--md-sys-color-inverse-surface);
+	--label-text-color: var(--md-sys-color-inverse-on-surface);
+	--icon-color: var(--md-sys-color-inverse-on-surface);
+}
+.btn.btn-error {
+	--container-color: var(--md-sys-color-error);
+	--label-text-color: var(--md-sys-color-on-error);
+	--icon-color: var(--md-sys-color-on-error);
+}
+.btn.btn-warning {
+	--container-color: oklch(var(--wa));
+	--label-text-color: oklch(var(--wac));
+	--icon-color: oklch(var(--wac));
+}
+.btn.btn-success {
+	--container-color: oklch(var(--su));
+	--label-text-color: oklch(var(--suc));
+	--icon-color: oklch(var(--suc));
+}
+.btn.btn-info {
+	--container-color: oklch(var(--in));
+	--label-text-color: oklch(var(--inc));
+	--icon-color: oklch(var(--inc));
+}
+.btn.btn-active {
+	--container-color: var(--md-sys-color-secondary-container);
+	--label-text-color: var(--md-sys-color-on-secondary-container);
+	--icon-color: var(--md-sys-color-on-secondary-container);
+}
+.btn.btn-circle,
+.btn.btn-square {
+	width: var(--container-height);
 	padding-inline: 0;
-	width: 2.5rem;
 }
-.btn-square {
-	border-radius: var(--md-corner-lg);
+.btn.btn-circle {
+	--container-shape: var(--md-sys-shape-corner-full);
 }
-.btn-circle.btn-sm,
-.btn-square.btn-sm {
-	width: 2rem;
+.btn.btn-square {
+	--container-shape: var(--md-sys-shape-corner-md);
 }
-.btn-circle.btn-xs,
-.btn-square.btn-xs {
-	width: 1.65rem;
-}
-.btn-link {
-	padding-inline: 0;
+.btn.btn-link {
+	--container-color: transparent;
+	--label-text-color: var(--md-sys-color-primary);
 	min-height: 0;
-	color: var(--md-primary);
+	padding-inline: 0;
 }
-.btn-tonal {
-	background: var(--md-secondary-container);
-	color: var(--md-on-secondary-container);
+.btn.btn-tonal {
+	--container-color: var(--md-sys-color-secondary-container);
+	--label-text-color: var(--md-sys-color-on-secondary-container);
+	--icon-color: var(--md-sys-color-on-secondary-container);
 }
-.btn-tonal:hover {
-	background: color-mix(in oklab, var(--md-secondary-container) 88%, var(--md-on-secondary-container));
-	box-shadow: var(--md-elev-1);
+.btn.btn-elevated {
+	--container-color: var(--md-sys-color-surface-container-low);
+	--container-elevation: var(--md-sys-elevation-shadow-1);
+	--label-text-color: var(--md-sys-color-primary);
+	--icon-color: var(--md-sys-color-primary);
 }
-.btn-elevated {
-	background: var(--md-surface-container-low);
-	color: var(--md-primary);
-	box-shadow: var(--md-elev-1);
-}
-.btn-elevated:hover {
-	background: color-mix(in oklab, var(--md-surface-container-low) 92%, var(--md-primary));
-	box-shadow: var(--md-elev-2);
-}
-.btn-outlined {
-	background: transparent;
-	border: 1px solid var(--md-outline);
-	color: var(--md-primary);
-}
-.btn-outlined:hover {
-	background: color-mix(in oklab, var(--md-primary) 8%, transparent);
+.btn.btn-outlined {
+	--outline-color: var(--md-sys-color-outline);
+	--outline-width: 1px;
+	--label-text-color: var(--md-sys-color-primary);
+	--icon-color: var(--md-sys-color-primary);
 }
 /* Segmented control: the selected segment is tonal, not filled with primary. */
 input.btn[type='radio']:checked,
 input.btn[type='checkbox']:checked {
-	background: var(--md-secondary-container);
-	color: var(--md-on-secondary-container);
+	--container-color: var(--md-sys-color-secondary-container);
+	--label-text-color: var(--md-sys-color-on-secondary-container);
 }
 
 /* Card -------------------------------------------------------------------- */
@@ -441,7 +518,7 @@ input.btn[type='checkbox']:checked {
 	background-image: none;
 }
 
-/* Checkbox / radio / toggle ------------------------------------------------ */
+/* Checkbox / radio --------------------------------------------------------- */
 .checkbox {
 	border-radius: var(--md-corner-xs);
 	border: 2px solid var(--md-on-surface-variant);
@@ -465,59 +542,6 @@ input.btn[type='checkbox']:checked {
 .radio:checked {
 	background: var(--md-primary);
 	border-color: var(--md-primary);
-}
-.toggle {
-	border-radius: var(--md-corner-full);
-	transition:
-		background-color var(--md-dur-medium) var(--md-ease-standard),
-		border-color var(--md-dur-medium) var(--md-ease-standard);
-}
-.toggle:checked {
-	background: var(--md-primary);
-	border-color: var(--md-primary);
-	--tw-bg-opacity: 1;
-}
-
-/* Slider ------------------------------------------------------------------- */
-.range {
-	--range-shdw: oklch(var(--p));
-	--range-thumb-size: 1.35rem;
-}
-.range::-webkit-slider-runnable-track {
-	height: 0.4rem;
-	border-radius: var(--md-corner-full);
-	background: var(--md-surface-container-highest);
-}
-.range::-moz-range-track {
-	height: 0.4rem;
-	border-radius: var(--md-corner-full);
-	background: var(--md-surface-container-highest);
-}
-.range::-webkit-slider-thumb {
-	height: 1.35rem;
-	width: 1.35rem;
-	border-radius: var(--md-corner-full);
-	box-shadow:
-		0 0 0 0.28rem var(--range-shdw) inset,
-		var(--focus-shadow, 0 0),
-		calc(var(--filler-size) * -1 - var(--filler-offset)) 0 0 var(--filler-size);
-	transition: box-shadow var(--md-dur-short) var(--md-ease-standard);
-}
-.range::-moz-range-thumb {
-	height: 1.35rem;
-	width: 1.35rem;
-	border-radius: var(--md-corner-full);
-	box-shadow:
-		0 0 0 0.28rem var(--range-shdw) inset,
-		var(--focus-shadow, 0 0),
-		calc(var(--filler-size) * -1 - var(--filler-offset)) 0 0 var(--filler-size);
-}
-.range:hover::-webkit-slider-thumb {
-	box-shadow:
-		0 0 0 0.28rem var(--range-shdw) inset,
-		0 0 0 0.6rem color-mix(in oklab, var(--range-shdw) 16%, transparent),
-		var(--focus-shadow, 0 0),
-		calc(var(--filler-size) * -1 - var(--filler-offset)) 0 0 var(--filler-size);
 }
 
 /* Badge / chip ------------------------------------------------------------- */
@@ -563,13 +587,17 @@ input.btn[type='checkbox']:checked {
 .join-item:focus-visible {
 	outline-offset: -2px;
 }
-.join > :first-child {
-	border-start-start-radius: var(--md-corner-full);
-	border-end-start-radius: var(--md-corner-full);
+/* M3 segmented groups: only the outer ends are pill-shaped. */
+.join > :not(:first-child):not(:last-child) {
+	border-radius: 0;
 }
-.join > :last-child {
-	border-start-end-radius: var(--md-corner-full);
-	border-end-end-radius: var(--md-corner-full);
+.join > :first-child:not(:last-child) {
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+.join > :last-child:not(:first-child) {
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
 }
 
 /* Divider ------------------------------------------------------------------ */
@@ -642,27 +670,6 @@ input.btn[type='checkbox']:checked {
 }
 .md-chip:hover {
 	background: color-mix(in oklab, var(--md-surface-container-high) 92%, var(--md-on-surface));
-}
-
-.md-icon-button {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 2.5rem;
-	height: 2.5rem;
-	border-radius: var(--md-corner-full);
-	color: var(--md-on-surface-variant);
-	transition:
-		background-color var(--md-dur-short) var(--md-ease-standard),
-		color var(--md-dur-short) var(--md-ease-standard),
-		transform var(--md-dur-medium) var(--md-ease-expressive);
-}
-.md-icon-button:hover {
-	background: color-mix(in oklab, var(--md-on-surface) 8%, transparent);
-	color: var(--md-on-surface);
-}
-.md-icon-button:active {
-	transform: scale(0.92);
 }
 
 /* Expressive entrance for dashboard panels */

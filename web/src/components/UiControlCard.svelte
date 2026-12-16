@@ -35,6 +35,11 @@
 
     let cardSize: MeasuredSize = { width: 0, height: 0 };
 
+    // md-gb-switch is a form-associated custom element with a `selected` property.
+    type M3Switch = HTMLElement & { selected: boolean };
+    let switchEl: M3Switch | null = null;
+    $: if (switchEl && switchEl.selected !== enabled) switchEl.selected = enabled;
+
     function clamp(n: number, lo: number, hi: number) {
         return Math.max(lo, Math.min(hi, n));
     }
@@ -82,7 +87,7 @@
             : "tabular-nums font-medium tracking-tight text-4xl leading-none";
 
     function handleInput(e: Event) {
-        const v = Number((e.target as HTMLInputElement).value);
+        const v = Number((e.currentTarget as HTMLInputElement).value);
         if (capMin != null && v < capMin && !allowPassingCapMin) {
             value = capMin;
         } else if (capMax != null && v > capMax && !allowPassingCapMax) {
@@ -94,7 +99,7 @@
     }
 
     function handleChange(e: Event) {
-        const v = Number((e.target as HTMLInputElement).value);
+        const v = Number((e.currentTarget as HTMLInputElement).value);
         if (capMin != null && v < capMin && !allowPassingCapMin) {
             value = capMin;
         } else if (capMax != null && v > capMax && !allowPassingCapMax) {
@@ -111,8 +116,7 @@
     }
 
     function handleToggle(e: Event) {
-        const el = e.target as HTMLInputElement;
-        enabled = el.checked;
+        enabled = (e.currentTarget as M3Switch).selected;
         dispatch("change", { value, enabled });
     }
 
@@ -153,13 +157,11 @@
                 <label
                     class="label cursor-pointer gap-2 text-xs flex-row-reverse"
                 >
-                    <input
-                        type="checkbox"
-                        class="toggle toggle-xs"
+                    <md-gb-switch
+                        bind:this={switchEl}
                         aria-label={hasEnabled ? `Enable ${label}` : "Enabled"}
-                        bind:checked={enabled}
                         on:change={handleToggle}
-                    />
+                    ></md-gb-switch>
                     <span class="label-text">Enabled</span>
                 </label>
             {/if}
@@ -223,19 +225,17 @@
                         style={`left: ${capLeftPct}%; right: 0;`}
                     ></div>
                 {/if}
-                <input
-                    type="range"
+                <md-slider
                     {min}
                     {max}
                     {step}
                     {disabled}
+                    value={Number(value)}
                     aria-label={label}
-                    bind:value
-                    class="range range-sm w-full relative z-20"
-                    class:pointer-events-none={disabled}
+                    class="relative z-20 w-full"
                     on:input={handleInput}
                     on:change={handleChange}
-                />
+                ></md-slider>
             </div>
         {/if}
     </div>

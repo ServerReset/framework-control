@@ -1,14 +1,30 @@
 # Material 3 Expressive UI
 
 The web UI is a Svelte + Tailwind + daisyUI app dressed as a Material 3
-Expressive product. daisyUI still provides the component classes and themes;
-`src/app.css` maps them onto M3 roles, shapes and motion.
+Expressive product. daisyUI still provides layout classes and themes, while
+the interactive controls come from Google's own Material Web components.
+
+## Real Material components
+
+- **`@material/web` 2.5.0** is a dependency. Its `labs/gb` tree is the M3
+  Expressive implementation: buttons, icon buttons, switches, cards, menus and
+  more. The app uses the gb button/icon-button styles and `<md-gb-switch>`.
+- **`<md-slider>`** comes from the base `@material/web` slider.
+- **`labs/gb/styles/m3.css`** supplies the official M3 system tokens
+  (typescale, shape, elevation, motion). The app only overrides the colour
+  roles, bridging them to the active daisyUI theme in `app.css`.
+- daisyUI's component CSS is unlayered, so `scripts/gen-vendor.cjs` vendors the
+  gb button and icon-button stylesheets (Apache-2.0) into
+  `src/lib/m3-vendor.css` with their cascade layers removed. Regenerate with
+  `npm run gen:vendor` after upgrading `@material/web`.
 
 ## Where things live
 
 | File                                  | Role                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------- |
 | `src/app.css`                         | M3 token layer, colour-role mapping, Material component overrides, small helpers      |
+| `src/lib/m3-vendor.css`               | Generated gb button/icon-button styles (do not edit)                                  |
+| `scripts/gen-vendor.cjs`              | Regenerates `m3-vendor.css` from `@material/web`                                      |
 | `theme.config.js`                     | daisyUI themes (Light/Dark are M3 tonal palettes; the rest are expressive alternates) |
 | `src/lib/themes.ts`                   | Theme preference (`system`/`light`/`dark`/…) and system-theme listener                |
 | `index.html`                          | Roboto Flex / Inter font loading                                                      |

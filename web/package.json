@@ -7,6 +7,7 @@
     "bump-version": "node scripts/bump-version.mjs",
     "gen:api": "node scripts/gen-api.mjs",
     "gen:icons": "node scripts/gen-icons.mjs",
+    "gen:vendor": "node scripts/gen-vendor.cjs",
     "build:msi": "node scripts/build-msi.mjs",
     "build:linux": "node scripts/build-linux.mjs",
     "predev": "npm run gen:icons && npm run gen:api",
