@@ -1,7 +1,7 @@
 # Unreleased
 
 - **Material 3 Expressive UI**: The web UI now follows Google's Material 3 Expressive design language. Interactive controls are Google's own Material Web components (`@material/web` 2.5.0 M3 Expressive buttons, icon buttons, switches, checkboxes and sliders; Material dialogs) rather than lookalikes, with M3 colour roles derived from every daisyUI theme (warm tonal palettes for Light and Dark), 28px cards, chips and state layers, Roboto Flex typography, and springy motion on controls and dashboard reordering. The device header was reorganised around an M3 status pill and icon buttons, the theme picker is now a grid of live theme previews, dashboard panels are Material cards, every select field is a Material select, and update status uses Material badge indicators with a Material chip for "What's new".
-- **Accessibility**: Light-theme status colours were retuned to M3 tones so success/warning/error badges pass AA contrast, and every control keeps a visible M3 focus ring.
+- **Accessibility**: Light-theme status colours were retuned to M3 tones so success/warning/error badges pass AA contrast, Retro's primary and success were deepened so text and button labels pass AA there too, and every control keeps a visible M3 focus ring.
 - **Cleanup**: Copy-to-clipboard and generated element ids now work when the app is opened over plain HTTP on the LAN (non-secure context), and the Settings modal no longer emits debug chatter.
 - **RAM display**: Memory now snaps to 8 GB module increments, so firmware-reserved memory no longer shows 64 GB of installed RAM as 62 GB.
 
