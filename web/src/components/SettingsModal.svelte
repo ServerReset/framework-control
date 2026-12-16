@@ -466,40 +466,47 @@
                         </p>
                     {/if}
                 </div>
-                <md-outlined-select
-                    class="min-w-[12rem]"
-                    label="framework_tool"
-                    value={toolSelection}
-                    disabled={!toolVersions || toolBusy}
-                    on:change={onToolSelectChange}
-                >
-                    <md-select-option
-                        value=""
-                        selected={toolSelection === ""}
+                {#if toolVersions}
+                    <md-outlined-select
+                        class="min-w-[12rem]"
+                        label="framework_tool"
+                        value={toolSelection}
+                        disabled={toolBusy}
+                        on:change={onToolSelectChange}
                     >
-                        <div slot="headline">
-                            Latest{toolVersions?.latest_tag
-                                ? ` (${toolVersions.latest_tag})`
-                                : ""}
-                        </div>
-                    </md-select-option>
-                    {#if toolSelection === TOOL_UNKNOWN}
                         <md-select-option
-                            value={TOOL_UNKNOWN}
-                            selected={toolSelection === TOOL_UNKNOWN}
+                            value=""
+                            selected={toolSelection === ""}
                         >
-                            <div slot="headline">Unknown</div>
+                            <div slot="headline">
+                                Latest{toolVersions.latest_tag
+                                    ? ` (${toolVersions.latest_tag})`
+                                    : ""}
+                            </div>
                         </md-select-option>
-                    {/if}
-                    {#each toolTags as tag (tag)}
-                        <md-select-option
-                            value={tag}
-                            selected={toolSelection === tag}
-                        >
-                            <div slot="headline">{tag}</div>
-                        </md-select-option>
-                    {/each}
-                </md-outlined-select>
+                        {#if toolSelection === TOOL_UNKNOWN}
+                            <md-select-option
+                                value={TOOL_UNKNOWN}
+                                selected={toolSelection === TOOL_UNKNOWN}
+                            >
+                                <div slot="headline">Unknown</div>
+                            </md-select-option>
+                        {/if}
+                        {#each toolTags as tag (tag)}
+                            <md-select-option
+                                value={tag}
+                                selected={toolSelection === tag}
+                            >
+                                <div slot="headline">{tag}</div>
+                            </md-select-option>
+                        {/each}
+                    </md-outlined-select>
+                {:else}
+                    <div
+                        class="skeleton h-14 w-[12rem] rounded-lg"
+                        aria-label="Loading framework_tool versions"
+                    ></div>
+                {/if}
             </section>
             <div class="divider opacity-80"></div>
             <section class="flex items-center justify-between gap-4">
