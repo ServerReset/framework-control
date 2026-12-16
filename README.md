@@ -2,6 +2,8 @@
 
 A local lightweight Linux/Windows service with a Svelte web UI for Framework devices (Laptop 12, 13, 16, and Desktop). It exposes a loopback HTTP API to monitor telemetry and tweak fans, power, and charging, including auto, manual, and curve fan control with hysteresis, rate limiting, a live RPM overlay, and calibration.
 
+> **Fork note** — this fork reworks the web UI around Google's **Material 3 Expressive** design language: M3 colour roles derived from every theme, tonal surfaces, expressive shape and motion, M3 chips/buttons/switches/sliders, and a cleaner device header. The Rust service and its data model are unchanged.
+
 ## How To Use
 
 > ⚠️ **Warning (Framework 16)**

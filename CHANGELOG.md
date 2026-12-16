@@ -1,5 +1,8 @@
 # Unreleased
 
+- **Material 3 Expressive UI**: The web UI now follows Google's Material 3 Expressive design language. M3 colour roles are derived from every daisyUI theme (with warm tonal palettes for Light and Dark), plus pill buttons, 28px cards and dialogs, M3 switches, sliders, chips and state layers, Roboto Flex typography, and springy motion on controls and dashboard reordering. The device header was reorganised around an M3 status pill and icon buttons.
+- **RAM display**: Memory now snaps to 8 GB module increments, so firmware-reserved memory no longer shows 64 GB of installed RAM as 62 GB.
+
 ## 0.5.5 - 2026-10-15
 
 - **NEW: Dashboard layout customization** (#73): Drag panels around, make them full or half width, or hide the ones you don't need. Hiding a panel also disables the feature. Good for disabling sections of the app that don't play nicely with your workflow.

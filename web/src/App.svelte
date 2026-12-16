@@ -1,6 +1,7 @@
 <script lang="ts">
     import { onMount, onDestroy } from "svelte";
     import { flip } from "svelte/animate";
+    import { cubicOut } from "svelte/easing";
     import {
         SHADOW_ITEM_MARKER_PROPERTY_NAME,
         SHADOW_PLACEHOLDER_ITEM_ID,
@@ -29,7 +30,7 @@
     let healthy = false;
     let cliPresent = true;
 
-    const flipDurationMs = 100;
+    const flipDurationMs = 220;
 
     const PANEL_META: Record<
         DashboardPanelId,
@@ -283,13 +284,15 @@
     }
 </script>
 
-<main class="min-h-screen flex items-center justify-center bg-base-200 text-base-content p-6">
+<main
+    class="min-h-screen flex items-center justify-center text-base-content p-4 sm:p-6 lg:p-8"
+>
     <div
-        class="w-full max-w-6xl mx-auto space-y-4"
+        class="w-full max-w-6xl mx-auto space-y-5"
         inert={showMismatchGate}
         aria-hidden={showMismatchGate}
     >
-        <section>
+        <section class="md-panel-in">
             <DeviceHeader
                 {healthy}
                 {cliPresent}
@@ -300,21 +303,22 @@
 
         {#if editing}
             <div
-                class="flex flex-wrap items-center gap-2 px-1 text-sm"
+                class="flex flex-wrap items-center gap-2 rounded-[1.5rem] bg-base-100/90 px-4 py-2 text-sm shadow backdrop-blur"
                 role="toolbar"
                 aria-label="Edit dashboard layout"
             >
-                <span class="opacity-70">
-                    Editing layout{#if disabledCount > 0}
-                        · {disabledCount} disabled{/if}
-                </span>
+                <Icon icon="mdi:cursor-move" class="w-4 h-4 opacity-60" />
+                <span class="font-medium">Editing layout</span>
+                {#if disabledCount > 0}
+                    <span class="badge badge-sm">{disabledCount} disabled</span>
+                {/if}
                 {#if layoutError}
                     <span class="text-error text-xs">{layoutError}</span>
                 {/if}
                 <div class="flex items-center gap-2 ml-auto">
                     <button
                         type="button"
-                        class="btn btn-ghost btn-xs"
+                        class="btn btn-ghost btn-sm"
                         title="Restore the default panel order, enabled state, and sizes"
                         on:click={() => commitLayout([])}
                     >
@@ -322,7 +326,7 @@
                     </button>
                     <button
                         type="button"
-                        class="btn btn-primary btn-xs"
+                        class="btn btn-primary btn-sm"
                         on:click={() => (editing = false)}
                     >
                         Done
@@ -350,7 +354,7 @@
                     class="h-full self-stretch {gridSpan(panel)}"
                     role="group"
                     aria-label={panelTitle(panel)}
-                    animate:flip={{ duration: flipDurationMs }}
+                    animate:flip={{ duration: flipDurationMs, easing: cubicOut }}
                 >
                     {#if !isPlaceholder(panel)}
                         <Panel

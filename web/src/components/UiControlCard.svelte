@@ -122,7 +122,7 @@
 </script>
 
 <div
-    class="ui-control-card flex flex-col rounded-box bg-base-200 min-w-0 h-full min-h-0 gap-2 py-2 px-3 border surface-border"
+    class="ui-control-card flex flex-col rounded-[1.25rem] bg-base-200 min-w-0 h-full min-h-0 gap-2 py-2.5 px-3.5 border surface-border transition-shadow hover:shadow-sm"
     use:measureSize={{ onChange: onCardSize }}
 >
     <div class="flex items-center justify-between gap-2 shrink-0">
@@ -141,7 +141,7 @@
             <slot name="header-trailing" />
             {#if variant !== "select" && !showFillReadout}
                 <span
-                    class="font-medium tabular-nums text-right whitespace-nowrap"
+                    class="font-semibold tabular-nums text-right whitespace-nowrap text-primary"
                     class:opacity-60={hasEnabled && !enabled}
                     >{displayValue} {unit}</span
                 >
@@ -155,7 +155,7 @@
                 >
                     <input
                         type="checkbox"
-                        class="checkbox checkbox-xs"
+                        class="toggle toggle-xs"
                         bind:checked={enabled}
                         on:change={handleToggle}
                     />

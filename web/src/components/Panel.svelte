@@ -38,7 +38,7 @@
   const headerLeftClass =
     "flex flex-1 items-center flex-wrap gap-x-3 gap-y-1 min-w-0";
   const bodyClass = "flex flex-col p-2 h-full";
-  const editBtnClass = "btn btn-ghost btn-xs";
+  const editBtnClass = "btn btn-ghost btn-xs btn-circle";
   const enabledCardClass = "bg-base-100 shadow";
   const disabledCardClass =
     "bg-base-200/40 shadow-none border border-dashed surface-border";

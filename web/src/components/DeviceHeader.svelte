@@ -97,7 +97,7 @@
         })();
     }
 
-    $: if (healthy && (!sys || !sys.cpu)) {
+    $: if (healthy && !sys.cpu) {
         (async () => {
             try {
                 sys = await DefaultService.getSystemInfo();
@@ -114,13 +114,15 @@
 
     function fmtMem(mb?: number) {
         if (!mb) return "—";
-        const gb = Math.round(mb / 1024);
+        // RAM modules come in 8 GB steps; snap to the nearest step so the
+        // firmware-reserved few hundred MB don't turn 64 GB into 62 GB.
+        const gb = Math.max(8, Math.round(mb / 1024 / 8) * 8);
         return `${gb} GB`;
     }
 
-    let infoCardClass =
-        "inline-flex items-center gap-2 bg-base-200 hover:bg-base-content/10 transition-colors rounded-box px-3 py-1.5 text-xs lg:text-sm border surface-border";
-    let infoCardIconClass = "w-4 h-4 lg:w-5 lg:h-5";
+    const infoCardClass =
+        "md-chip h-auto py-1.5 text-xs lg:text-sm transition-colors hover:bg-base-content/5";
+    const infoCardIconClass = "w-4 h-4";
     let showSettings = false;
     let showLogs = false;
     let statusBtn: HTMLElement;
@@ -175,8 +177,8 @@
                 : "flex flex-col lg:flex-row gap-8 items-center"}
         >
             <div
-                class="rounded-box overflow-hidden shadow relative {healthy
-                    ? 'hidden lg:block w-56 shrink-0'
+                class="rounded-[1.75rem] overflow-hidden shadow-lg relative {healthy
+                    ? 'hidden lg:block w-64 shrink-0'
                     : 'w-1/2'}"
                 style="aspect-ratio: 3 / 2;"
             >
@@ -198,7 +200,7 @@
                 {#if healthy}
                     <div class="flex items-center gap-3">
                         <div
-                            class="lg:hidden rounded-box overflow-hidden shadow relative w-20 h-14 shrink-0 bg-base-200"
+                            class="lg:hidden rounded-2xl overflow-hidden relative w-20 h-14 shrink-0 bg-base-200"
                         >
                             <img
                                 src={openImage}
@@ -206,13 +208,15 @@
                                 class="absolute inset-0 w-full h-full object-cover"
                             />
                         </div>
-                        <h2 class="text-xl lg:text-2xl font-semibold">
+                        <h2
+                            class="text-2xl lg:text-3xl font-semibold tracking-tight min-w-0 truncate"
+                        >
                             {displayTitle}
                         </h2>
-                        <div class="flex items-center gap-0 ml-auto">
+                        <div class="flex items-center gap-1 ml-auto shrink-0">
                             {#if cliPresent}
                                 <button
-                                    class="btn btn-success btn-xs mx-3 p-[.4rem] h-0 w-0 min-h-0"
+                                    class="btn btn-sm btn-ghost gap-2 rounded-full pl-2 pr-3"
                                     aria-label="Connected"
                                     bind:this={statusBtn}
                                     on:mouseenter={() =>
@@ -221,10 +225,23 @@
                                         (statusTipVisible = false)}
                                     on:focus={() => (statusTipVisible = true)}
                                     on:blur={() => (statusTipVisible = false)}
-                                ></button>
+                                >
+                                    <span class="relative flex w-2.5 h-2.5">
+                                        <span
+                                            class="absolute inline-flex h-full w-full rounded-full bg-success opacity-40"
+                                        ></span>
+                                        <span
+                                            class="relative inline-flex w-2.5 h-2.5 rounded-full bg-success"
+                                        ></span>
+                                    </span>
+                                    <span
+                                        class="hidden lg:inline text-xs font-semibold"
+                                        >Connected</span
+                                    >
+                                </button>
                             {:else}
                                 <a
-                                    class="btn btn-error btn-xs mx-3 p-[.4rem] h-0 w-0 min-h-0 lg:w-auto lg:h-auto lg:py-1 lg:mx-2"
+                                    class="btn btn-sm btn-error gap-2 rounded-full"
                                     href={platformInstallerUrl}
                                     aria-label="framework_tool missing — Reinstall"
                                     bind:this={statusBtn}
@@ -235,12 +252,16 @@
                                     on:focus={() => (statusTipVisible = true)}
                                     on:blur={() => (statusTipVisible = false)}
                                 >
+                                    <Icon
+                                        icon="mdi:alert-circle-outline"
+                                        class="w-4 h-4"
+                                    />
                                     <span class="hidden lg:inline"
-                                        >framework_tool missing — Reinstall</span
+                                        >framework_tool missing</span
                                     >
                                 </a>
                                 <button
-                                    class="btn btn-warning btn-sm mr-2"
+                                    class="btn btn-sm btn-ghost btn-circle"
                                     aria-label="View logs"
                                     on:click={() => (showLogs = true)}
                                 >
@@ -268,19 +289,19 @@
                             </div>
                             <DashboardLayoutMenu {editing} on:toggleEdit />
                             <button
-                                class="btn btn-ghost btn-sm mr-0 relative"
+                                class="md-icon-button relative"
                                 aria-label="Open settings"
                                 on:click={() => (showSettings = true)}
                             >
                                 <Icon icon="mdi:cog-outline" class="w-5 h-5" />
                                 {#if hasUpdate}
                                     <span
-                                        class="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-warning animate-pulse z-10 pointer-events-none"
+                                        class="absolute top-1 right-1 w-2 h-2 rounded-full bg-warning animate-pulse z-10 pointer-events-none"
                                     ></span>
                                 {/if}
                             </button>
                             <a
-                                class="btn btn-ghost btn-sm mr-0"
+                                class="md-icon-button"
                                 href={repoLink}
                                 target="_blank"
                                 rel="noreferrer noopener"
@@ -391,11 +412,13 @@
                 {:else}
                     <div class="space-y-4 lg:space-y-6">
                         <h1
-                            class="text-3xl lg:text-5xl font-extrabold leading-tight tracking-tight bg-gradient-to-r from-primary to-primary/40 bg-clip-text text-transparent"
+                            class="text-4xl lg:text-6xl font-extrabold leading-[1.05] tracking-tighter"
                         >
-                            Make your Framework come alive
+                            Make your Framework <span class="text-primary"
+                                >come alive</span
+                            >
                         </h1>
-                        <p class="opacity-70 leading-relaxed">
+                        <p class="opacity-70 leading-relaxed text-base lg:text-lg max-w-prose">
                             Install the background service to unlock live
                             telemetry, fan control and more.{#if isLinux()}
                                 {" "}Also on <a
@@ -416,7 +439,7 @@
                             <div class="space-y-3">
                                 <div class="flex gap-2 items-center">
                                     <div
-                                        class="flex-1 bg-base-200 rounded-box px-4 py-3 font-mono text-sm flex items-center overflow-x-auto"
+                                        class="flex-1 bg-base-200/60 border surface-border rounded-2xl px-4 py-3 font-mono text-sm flex items-center overflow-x-auto"
                                     >
                                         <code class="whitespace-nowrap"
                                             >{INSTALL_COMMAND}</code

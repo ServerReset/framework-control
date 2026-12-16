@@ -16,10 +16,163 @@ body {
 	font-family: var(--theme-font-family);
 }
 
+/* =========================================================================
+   Material 3 Expressive token layer
+   Shape, elevation, motion and state tokens are static; colour roles are
+   derived from the active daisyUI theme so every theme gets the M3 treatment.
+   ========================================================================= */
+:root {
+	/* Shape */
+	--md-corner-none: 0px;
+	--md-corner-xs: 4px;
+	--md-corner-sm: 8px;
+	--md-corner-md: 12px;
+	--md-corner-lg: 16px;
+	--md-corner-lg-plus: 20px;
+	--md-corner-xl: 28px;
+	--md-corner-xl-plus: 32px;
+	--md-corner-full: 9999px;
+
+	/* Elevation */
+	--md-elev-0: none;
+	--md-elev-1: 0 1px 2px rgb(0 0 0 / 0.2), 0 1px 3px 1px rgb(0 0 0 / 0.08);
+	--md-elev-2: 0 1px 2px rgb(0 0 0 / 0.2), 0 2px 6px 2px rgb(0 0 0 / 0.1);
+	--md-elev-3: 0 4px 8px 3px rgb(0 0 0 / 0.1), 0 1px 3px rgb(0 0 0 / 0.2);
+	--md-elev-4: 0 6px 10px 4px rgb(0 0 0 / 0.1), 0 2px 3px rgb(0 0 0 / 0.2);
+	--md-elev-5: 0 8px 12px 6px rgb(0 0 0 / 0.1), 0 4px 4px rgb(0 0 0 / 0.2);
+
+	/* Motion */
+	--md-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+	--md-ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+	--md-ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+	--md-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+	--md-ease-expressive: cubic-bezier(0.34, 1.3, 0.64, 1);
+	--md-ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+	--md-dur-short: 150ms;
+	--md-dur-medium: 250ms;
+	--md-dur-long: 400ms;
+	--md-dur-expressive: 550ms;
+
+	/* State layers */
+	--md-state-hover: 0.08;
+	--md-state-focus: 0.1;
+	--md-state-pressed: 0.1;
+	--md-state-dragged: 0.16;
+}
+
+/* Colour roles derived from the daisyUI theme --------------------------------- */
+[data-theme] {
+	--md-primary: oklch(var(--p));
+	--md-on-primary: oklch(var(--pc));
+	--md-primary-container: color-mix(in oklab, oklch(var(--p)) 24%, oklch(var(--b1)));
+	--md-on-primary-container: color-mix(in oklab, oklch(var(--p)) 70%, oklch(var(--bc)));
+	--md-secondary: oklch(var(--s));
+	--md-on-secondary: oklch(var(--sc));
+	--md-secondary-container: color-mix(in oklab, oklch(var(--s)) 22%, oklch(var(--b1)));
+	--md-on-secondary-container: color-mix(in oklab, oklch(var(--s)) 70%, oklch(var(--bc)));
+	--md-tertiary: oklch(var(--a));
+	--md-on-tertiary: oklch(var(--ac));
+	--md-tertiary-container: color-mix(in oklab, oklch(var(--a)) 22%, oklch(var(--b1)));
+	--md-on-tertiary-container: color-mix(in oklab, oklch(var(--a)) 70%, oklch(var(--bc)));
+	--md-error: oklch(var(--er));
+	--md-on-error: oklch(var(--erc));
+	--md-error-container: color-mix(in oklab, oklch(var(--er)) 20%, oklch(var(--b1)));
+	--md-on-error-container: color-mix(in oklab, oklch(var(--er)) 70%, oklch(var(--bc)));
+	--md-success: oklch(var(--su));
+	--md-warning: oklch(var(--wa));
+	--md-info: oklch(var(--in));
+
+	--md-surface: oklch(var(--b2));
+	--md-surface-dim: color-mix(in oklab, oklch(var(--b2)) 88%, oklch(var(--bc)));
+	--md-surface-bright: color-mix(in oklab, oklch(var(--b2)) 96%, oklch(var(--b1)));
+	--md-surface-container-lowest: color-mix(in oklab, oklch(var(--b2)) 92%, oklch(var(--b1)));
+	--md-surface-container-low: color-mix(in oklab, oklch(var(--b2)) 60%, oklch(var(--b1)));
+	--md-surface-container: oklch(var(--b1));
+	--md-surface-container-high: color-mix(in oklab, oklch(var(--b1)) 94%, oklch(var(--bc)));
+	--md-surface-container-highest: color-mix(in oklab, oklch(var(--b1)) 88%, oklch(var(--bc)));
+	--md-on-surface: oklch(var(--bc));
+	--md-on-surface-variant: color-mix(in oklab, oklch(var(--bc)) 68%, oklch(var(--b1)));
+	--md-outline: var(--surface-border, color-mix(in oklab, oklch(var(--bc)) 24%, oklch(var(--b1))));
+	--md-outline-variant: color-mix(in oklab, oklch(var(--bc)) 14%, oklch(var(--b1)));
+	--md-inverse-surface: oklch(var(--bc));
+	--md-inverse-on-surface: oklch(var(--b2));
+	--md-scrim: #000;
+}
+
+/* =========================================================================
+   Base
+   ========================================================================= */
+@layer base {
+	html {
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	body {
+		font-optical-sizing: auto;
+		letter-spacing: 0.1px;
+		background-color: var(--md-surface);
+		background-image:
+			radial-gradient(
+				90rem 60rem at 110% -20%,
+				color-mix(in oklab, var(--md-primary) 9%, transparent),
+				transparent 70%
+			),
+			radial-gradient(
+				70rem 50rem at -20% 120%,
+				color-mix(in oklab, var(--md-tertiary) 7%, transparent),
+				transparent 70%
+			);
+		background-attachment: fixed;
+	}
+
+	::selection {
+		background: color-mix(in oklab, var(--md-primary) 32%, transparent);
+	}
+
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--md-outline-variant) transparent;
+	}
+	*::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+	*::-webkit-scrollbar-track {
+		background: transparent;
+	}
+	*::-webkit-scrollbar-thumb {
+		background: var(--md-outline-variant);
+		border-radius: var(--md-corner-full);
+		border: 3px solid transparent;
+		background-clip: content-box;
+	}
+	*::-webkit-scrollbar-thumb:hover {
+		background: var(--md-outline);
+		background-clip: content-box;
+	}
+
+	:focus-visible {
+		outline: 3px solid color-mix(in oklab, var(--md-primary) 55%, transparent);
+		outline-offset: 2px;
+	}
+
+	h1,
+	h2,
+	h3 {
+		letter-spacing: -0.2px;
+	}
+
+	hr {
+		border-color: var(--md-outline-variant);
+	}
+}
+
 @layer components {
+	/* Existing layout primitives -------------------------------------------- */
 	.panel-status-strip {
-		@apply bg-base-200 min-w-0 rounded-box mb-2 py-2 px-3 flex items-center gap-2 text-xs shrink-0 border border-solid;
-		border-color: var(--surface-border, oklch(var(--bc) / 0.18));
+		@apply min-w-0 rounded-box mb-2 py-2 px-3 flex items-center gap-2 text-xs shrink-0;
+		background: var(--md-surface-container-high);
+		border: 1px solid var(--md-outline-variant);
 	}
 
 	.panel-status-metrics {
@@ -61,15 +214,8 @@ body {
 		@apply fill-current opacity-60;
 	}
 
-	.card,
-	.modal-box {
-		border-width: 1px;
-		border-style: solid;
-		border-color: var(--surface-border, oklch(var(--bc) / 0.18));
-	}
-
 	.surface-border {
-		border-color: var(--surface-border, oklch(var(--bc) / 0.18));
+		border-color: var(--md-outline-variant);
 	}
 
 	.graph-settings .ui-control-card {
@@ -77,23 +223,381 @@ body {
 	}
 }
 
-/* DaisyUI's default --range-shdw is solid base-content, which is the filled bar.
-   Soften it to an opaque mix so light themes are less harsh. */
+/* =========================================================================
+   Material components
+   (unlayered so they win over daisyUI's component layer, while utilities can
+   still be used deliberately for one-off colour overrides)
+   ========================================================================= */
+
+/* Button ------------------------------------------------------------------ */
+.btn {
+	border-radius: var(--md-corner-full);
+	font-weight: 600;
+	letter-spacing: 0.15px;
+	min-height: 2.5rem;
+	padding-inline: 1.15rem;
+	border-width: 0;
+	box-shadow: none;
+	transition:
+		background-color var(--md-dur-short) var(--md-ease-standard),
+		color var(--md-dur-short) var(--md-ease-standard),
+		box-shadow var(--md-dur-medium) var(--md-ease-standard),
+		transform var(--md-dur-medium) var(--md-ease-expressive);
+}
+.btn:active:not(:disabled) {
+	transform: scale(0.96);
+}
+.btn > * {
+	transition: transform var(--md-dur-medium) var(--md-ease-expressive);
+}
+.btn:hover > * {
+	transform: scale(1.06);
+}
+.btn-ghost,
+.btn-outline {
+	border-radius: var(--md-corner-full);
+}
+.btn-ghost:hover {
+	background: color-mix(in oklab, var(--md-on-surface) 8%, transparent);
+}
+.btn-primary {
+	background: var(--md-primary);
+	color: var(--md-on-primary);
+}
+.btn-primary:hover {
+	background: color-mix(in oklab, var(--md-primary) 90%, var(--md-on-primary));
+	box-shadow: var(--md-elev-1);
+}
+.btn-sm {
+	min-height: 2rem;
+	padding-inline: 0.85rem;
+	font-size: 0.8rem;
+}
+.btn-xs {
+	min-height: 1.65rem;
+	padding-inline: 0.65rem;
+	font-size: 0.72rem;
+}
+.btn-circle,
+.btn-square {
+	padding-inline: 0;
+	width: 2.5rem;
+}
+.btn-square {
+	border-radius: var(--md-corner-lg);
+}
+.btn-circle.btn-sm,
+.btn-square.btn-sm {
+	width: 2rem;
+}
+.btn-circle.btn-xs,
+.btn-square.btn-xs {
+	width: 1.65rem;
+}
+.btn-link {
+	padding-inline: 0;
+	min-height: 0;
+	color: var(--md-primary);
+}
+
+/* Card -------------------------------------------------------------------- */
+.card {
+	border-radius: var(--md-corner-xl);
+	border-width: 0;
+	transition:
+		box-shadow var(--md-dur-medium) var(--md-ease-standard),
+		transform var(--md-dur-medium) var(--md-ease-expressive);
+}
+.card.shadow,
+.card.shadow-lg,
+.card.shadow-xl {
+	box-shadow: var(--md-elev-2);
+}
+.card-body {
+	padding: 1.25rem;
+}
+.card-title {
+	font-weight: 650;
+	letter-spacing: -0.15px;
+}
+
+/* Modal ------------------------------------------------------------------- */
+.modal-box {
+	border-radius: var(--md-corner-xl);
+	border: 1px solid var(--md-outline-variant);
+	background: var(--md-surface-container-high);
+	box-shadow: var(--md-elev-3);
+	padding: 1.5rem;
+	animation: md-dialog-in var(--md-dur-long) var(--md-ease-expressive);
+}
+.modal-backdrop {
+	background: rgb(0 0 0 / 0.32);
+	backdrop-filter: blur(2px);
+	animation: md-fade-in var(--md-dur-medium) var(--md-ease-standard);
+}
+.modal-action {
+	gap: 0.5rem;
+}
+@keyframes md-dialog-in {
+	from {
+		opacity: 0;
+		transform: translateY(14px) scale(0.96);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes md-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+/* Menu / dropdown ---------------------------------------------------------- */
+.dropdown-content {
+	border-radius: var(--md-corner-lg);
+	border: 1px solid var(--md-outline-variant);
+	background: var(--md-surface-container-high);
+	box-shadow: var(--md-elev-2);
+}
+.menu li > *:not(ul, .menu-title, details, .btn):active,
+.menu li > *:not(ul, .menu-title, details, .btn).active {
+	border-radius: var(--md-corner-md);
+	background: var(--md-secondary-container);
+	color: var(--md-on-secondary-container);
+}
+
+/* Text fields -------------------------------------------------------------- */
+.input,
+.select,
+.textarea {
+	border-radius: var(--md-corner-md);
+	border: 1px solid var(--md-outline);
+	background: var(--md-surface-container-lowest);
+	transition:
+		border-color var(--md-dur-short) var(--md-ease-standard),
+		box-shadow var(--md-dur-short) var(--md-ease-standard),
+		background-color var(--md-dur-short) var(--md-ease-standard);
+}
+.input:focus,
+.input:focus-within,
+.select:focus,
+.textarea:focus {
+	outline: none;
+	border-color: var(--md-primary);
+	box-shadow: 0 0 0 2px color-mix(in oklab, var(--md-primary) 22%, transparent);
+}
+.select {
+	background-image: none;
+}
+
+/* Checkbox / radio / toggle ------------------------------------------------ */
+.checkbox {
+	border-radius: var(--md-corner-xs);
+	border: 2px solid var(--md-on-surface-variant);
+	transition:
+		background-color var(--md-dur-short) var(--md-ease-standard),
+		border-color var(--md-dur-short) var(--md-ease-standard),
+		transform var(--md-dur-medium) var(--md-ease-expressive);
+}
+.checkbox:checked,
+.checkbox[checked='true'] {
+	background: var(--md-primary);
+	border-color: var(--md-primary);
+	color: var(--md-on-primary);
+}
+.checkbox:active {
+	transform: scale(0.9);
+}
+.radio {
+	border-width: 2px;
+}
+.radio:checked {
+	background: var(--md-primary);
+	border-color: var(--md-primary);
+}
+.toggle {
+	border-radius: var(--md-corner-full);
+	transition:
+		background-color var(--md-dur-medium) var(--md-ease-standard),
+		border-color var(--md-dur-medium) var(--md-ease-standard);
+}
+.toggle:checked {
+	background: var(--md-primary);
+	border-color: var(--md-primary);
+	--tw-bg-opacity: 1;
+}
+
+/* Slider ------------------------------------------------------------------- */
 .range {
-	--range-shdw: color-mix(in oklch, oklch(var(--bc)) 85%, oklch(var(--b2)));
+	--range-shdw: oklch(var(--p));
+	--range-thumb-size: 1.35rem;
 }
-
-/* Recolor only the resting ring; the fill still follows --range-shdw. */
+.range::-webkit-slider-runnable-track {
+	height: 0.4rem;
+	border-radius: var(--md-corner-full);
+	background: var(--md-surface-container-highest);
+}
+.range::-moz-range-track {
+	height: 0.4rem;
+	border-radius: var(--md-corner-full);
+	background: var(--md-surface-container-highest);
+}
 .range::-webkit-slider-thumb {
+	height: 1.35rem;
+	width: 1.35rem;
+	border-radius: var(--md-corner-full);
 	box-shadow:
-		0 0 0 3px var(--surface-border, oklch(var(--bc) / 0.18)) inset,
+		0 0 0 0.28rem var(--range-shdw) inset,
+		var(--focus-shadow, 0 0),
+		calc(var(--filler-size) * -1 - var(--filler-offset)) 0 0 var(--filler-size);
+	transition: box-shadow var(--md-dur-short) var(--md-ease-standard);
+}
+.range::-moz-range-thumb {
+	height: 1.35rem;
+	width: 1.35rem;
+	border-radius: var(--md-corner-full);
+	box-shadow:
+		0 0 0 0.28rem var(--range-shdw) inset,
+		var(--focus-shadow, 0 0),
+		calc(var(--filler-size) * -1 - var(--filler-offset)) 0 0 var(--filler-size);
+}
+.range:hover::-webkit-slider-thumb {
+	box-shadow:
+		0 0 0 0.28rem var(--range-shdw) inset,
+		0 0 0 0.6rem color-mix(in oklab, var(--range-shdw) 16%, transparent),
 		var(--focus-shadow, 0 0),
 		calc(var(--filler-size) * -1 - var(--filler-offset)) 0 0 var(--filler-size);
 }
 
-.range::-moz-range-thumb {
-	box-shadow:
-		0 0 0 3px var(--surface-border, oklch(var(--bc) / 0.18)) inset,
-		var(--focus-shadow, 0 0),
-		calc(var(--filler-size) * -1 - var(--filler-offset)) 0 0 var(--filler-size);
+/* Badge / chip ------------------------------------------------------------- */
+.badge {
+	border-radius: var(--md-corner-sm);
+	font-weight: 600;
+	letter-spacing: 0.2px;
+}
+.badge-ghost {
+	border: 1px solid var(--md-outline-variant);
+}
+
+/* Alert -------------------------------------------------------------------- */
+.alert {
+	border-radius: var(--md-corner-lg-plus);
+}
+.alert-error {
+	border: 1px solid color-mix(in oklab, var(--md-error) 40%, transparent);
+}
+
+/* Progress ----------------------------------------------------------------- */
+.progress {
+	height: 0.5rem;
+	border-radius: var(--md-corner-full);
+	background: var(--md-surface-container-highest);
+	overflow: hidden;
+}
+.progress::-webkit-progress-bar {
+	background: var(--md-surface-container-highest);
+	border-radius: var(--md-corner-full);
+}
+.progress::-webkit-progress-value {
+	background: var(--md-primary);
+	border-radius: var(--md-corner-full);
+}
+.progress::-moz-progress-bar {
+	background: var(--md-primary);
+	border-radius: var(--md-corner-full);
+}
+
+/* Join / segmented --------------------------------------------------------- */
+.join-item:focus,
+.join-item:focus-visible {
+	outline-offset: -2px;
+}
+.join > :first-child {
+	border-start-start-radius: var(--md-corner-full);
+	border-end-start-radius: var(--md-corner-full);
+}
+.join > :last-child {
+	border-start-end-radius: var(--md-corner-full);
+	border-end-end-radius: var(--md-corner-full);
+}
+
+/* Divider ------------------------------------------------------------------ */
+.divider:before,
+.divider:after {
+	height: 1px;
+	background: var(--md-outline-variant);
+}
+
+/* Link --------------------------------------------------------------------- */
+.link {
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 3px;
+}
+
+/* Small expressive utilities ---------------------------------------------- */
+.md-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	height: 2rem;
+	padding-inline: 0.85rem;
+	border-radius: var(--md-corner-sm);
+	border: 1px solid var(--md-outline-variant);
+	background: var(--md-surface-container-high);
+	color: var(--md-on-surface-variant);
+	font-size: 0.75rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.md-icon-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: var(--md-corner-full);
+	color: var(--md-on-surface-variant);
+	transition:
+		background-color var(--md-dur-short) var(--md-ease-standard),
+		color var(--md-dur-short) var(--md-ease-standard),
+		transform var(--md-dur-medium) var(--md-ease-expressive);
+}
+.md-icon-button:hover {
+	background: color-mix(in oklab, var(--md-on-surface) 8%, transparent);
+	color: var(--md-on-surface);
+}
+.md-icon-button:active {
+	transform: scale(0.92);
+}
+
+/* Expressive entrance for dashboard panels */
+@keyframes md-panel-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.985);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+.md-panel-in {
+	animation: md-panel-in var(--md-dur-long) var(--md-ease-expressive) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }
