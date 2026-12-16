@@ -124,7 +124,7 @@ const THEME_COLORS = {
 	},
 	'retro': {
 		'color-scheme': 'light',
-		'primary': '#B36F30',
+		'primary': '#8C5222',
 		'primary-content': '#FFFFFF',
 		'neutral': '#6E5944',
 		'neutral-content': '#F4EBD4',
@@ -134,6 +134,7 @@ const THEME_COLORS = {
 		'--surface-border': '#d6c48f',
 		...LIGHT_STATES,
 		...LIGHT_SENSORS,
+		'success': '#315B1A',
 		...radius('0.4rem'),
 	},
 	'synthwave': {
