@@ -6,6 +6,7 @@ import '@material/web/labs/gb/components/checkbox/md-gb-checkbox.js';
 import '@material/web/slider/slider.js';
 import '@material/web/dialog/dialog.js';
 import '@material/web/textfield/outlined-text-field.js';
+import '@material/web/chips/assist-chip.js';
 import '@material/web/labs/gb/components/menu/md-gb-menu.js';
 import '@material/web/labs/gb/components/menu/md-gb-menu-item.js';
 import '@material/web/labs/gb/components/card/md-gb-card.js';

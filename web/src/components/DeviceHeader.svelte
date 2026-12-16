@@ -15,6 +15,7 @@
     import Icon from "@iconify/svelte";
     import { onDestroy } from "svelte";
     import SettingsModal from "./SettingsModal.svelte";
+    import InfoChip from "./InfoChip.svelte";
     import LogsModal from "./LogsModal.svelte";
     import DashboardLayoutMenu from "./DashboardLayoutMenu.svelte";
     import { gtSemver } from "../lib/semver";
@@ -139,9 +140,6 @@
         return `${gb} GB`;
     }
 
-    const infoCardClass =
-        "md-chip h-auto py-1.5 text-xs lg:text-sm transition-colors hover:bg-base-content/5";
-    const infoCardIconClass = "w-4 h-4";
     let showSettings = false;
     let showLogs = false;
     let statusBtn: HTMLElement;
@@ -345,87 +343,51 @@
                     <hr class="my-2 border surface-border" />
                     {#if sys}
                         <div class="chip-row">
-                            <div class={infoCardClass}>
-                                <Icon
-                                    icon="lets-icons:cpu"
-                                    class={infoCardIconClass}
-                                />
-                                <span>{sys.cpu || "Unknown CPU"}</span>
-                            </div>
+                            <InfoChip
+                                icon="lets-icons:cpu"
+                                label={sys.cpu || "Unknown CPU"}
+                            />
                             {#if sys.dgpu}
-                                <div class={infoCardClass}>
-                                    <Icon
-                                        icon="hugeicons:gpu"
-                                        class={infoCardIconClass}
-                                    />
-                                    <span>{sys.dgpu}</span>
-                                </div>
-                            {/if}
-                            <div class={infoCardClass}>
-                                <Icon
-                                    icon="fluent:memory-16-regular"
-                                    class={infoCardIconClass}
+                                <InfoChip
+                                    icon="hugeicons:gpu"
+                                    label={sys.dgpu}
                                 />
-                                <span>{fmtMem(sys.memory_total_mb)} RAM</span>
-                            </div>
-                            <div class={infoCardClass}>
-                                {#if sys.os === "Windows"}
-                                    <Icon
-                                        icon="mdi:microsoft-windows"
-                                        class={infoCardIconClass}
-                                    />
-                                {:else if sys.os === "Linux"}
-                                    <Icon
-                                        icon="mdi:linux"
-                                        class={infoCardIconClass}
-                                    />
-                                {:else}
-                                    <Icon
-                                        icon="clarity:hard-disk-line"
-                                        class={infoCardIconClass}
-                                    />
-                                {/if}
-                                <span>OS: {sys.os}</span>
-                            </div>
+                            {/if}
+                            <InfoChip
+                                icon="fluent:memory-16-regular"
+                                label={`${fmtMem(sys.memory_total_mb)} RAM`}
+                            />
+                            <InfoChip
+                                icon={sys.os === "Windows"
+                                    ? "mdi:microsoft-windows"
+                                    : sys.os === "Linux"
+                                      ? "mdi:linux"
+                                      : "clarity:hard-disk-line"}
+                                label={`OS: ${sys.os}`}
+                            />
                             {#if bios}
-                                <div class={infoCardClass}>
-                                    <Icon
-                                        icon="ix:firmware"
-                                        class={infoCardIconClass}
-                                    />
-                                    <span>BIOS: {bios}</span>
-                                </div>
+                                <InfoChip
+                                    icon="ix:firmware"
+                                    label={`BIOS: ${bios}`}
+                                />
                             {/if}
                             {#if screenRes}
-                                <div class={infoCardClass}>
-                                    <Icon
-                                        icon="jam:screen"
-                                        class={infoCardIconClass}
-                                    />
-                                    <span
-                                        >Screen: {screenRes.width}×{screenRes.height}</span
-                                    >
-                                </div>
+                                <InfoChip
+                                    icon="jam:screen"
+                                    label={`Screen: ${screenRes.width}×${screenRes.height}`}
+                                />
                             {/if}
                             {#if currentServiceVersion}
-                                <div class={infoCardClass}>
-                                    <Icon
-                                        icon="mdi:application-outline"
-                                        class={infoCardIconClass}
-                                    />
-                                    <span
-                                        >framework-control: {currentServiceVersion}</span
-                                    >
-                                </div>
+                                <InfoChip
+                                    icon="mdi:application-outline"
+                                    label={`framework-control: ${currentServiceVersion}`}
+                                />
                             {/if}
                             {#if cliPresent && toolVersion}
-                                <div class={infoCardClass}>
-                                    <Icon
-                                        icon="mdi:console"
-                                        class={infoCardIconClass}
-                                    />
-                                    <span>framework_tool: {toolVersion}</span>
-                                </div>
+                                <InfoChip
+                                    icon="mdi:console"
+                                    label={`framework_tool: ${toolVersion}`}
+                                />
                             {/if}
                         </div>
                     {/if}
