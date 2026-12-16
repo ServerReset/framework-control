@@ -2,7 +2,6 @@
     import { createEventDispatcher, onMount, onDestroy, tick } from "svelte";
     import Icon from "@iconify/svelte";
     import { DefaultService, OpenAPI } from "../api";
-    import { portal } from "../lib/portal";
 
     const dispatch = createEventDispatcher();
 
@@ -146,36 +145,13 @@
     function close() {
         dispatch("close");
     }
-
-    function onWindowKeydown(e: KeyboardEvent) {
-        if (e.key !== "Escape") return;
-        e.preventDefault();
-        close();
-    }
 </script>
 
-<svelte:window on:keydown={onWindowKeydown} />
+<md-dialog open on:closed={close}>
+    <div slot="headline">Service Logs</div>
 
-<div class="modal modal-open" use:portal>
-    <div
-        class="modal-box max-w-4xl h-[80vh] flex flex-col"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="logs-modal-title"
-        tabindex="-1"
-    >
-        <div class="flex items-center justify-between mb-4">
-            <h3 id="logs-modal-title" class="font-bold text-lg">Service Logs</h3>
-            <button
-                class="btn btn-sm btn-ghost btn-circle"
-                on:click={close}
-                aria-label="Close"
-            >
-                <Icon icon="mdi:close" class="w-5 h-5" />
-            </button>
-        </div>
-
-        <div class="flex items-center gap-2 mb-3">
+    <div slot="content" class="flex flex-col gap-3">
+        <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs opacity-70 mr-2">Filter:</span>
             <button
                 class="btn btn-xs {showErrors ? 'btn-error' : 'btn-ghost'}"
@@ -203,7 +179,7 @@
         </div>
 
         {#if loading}
-            <div class="flex-1 flex items-center justify-center">
+            <div class="flex h-[50vh] items-center justify-center">
                 <div class="flex flex-col items-center gap-2">
                     <Icon
                         icon="mdi:loading"
@@ -219,7 +195,7 @@
             </div>
         {:else}
             <div
-                class="flex-1 overflow-auto"
+                class="h-[50vh] overflow-auto"
                 bind:this={logContainer}
                 on:scroll={handleScroll}
             >
@@ -232,15 +208,9 @@
                     class="text-xs md-surface-lowest p-4 rounded-box font-mono whitespace-pre-wrap break-words">{@html processedLogs}</pre>
             </div>
         {/if}
-
-        <div class="modal-action mt-4">
-            <button class="btn btn-sm btn-tonal" on:click={close}>Close</button>
-        </div>
     </div>
-    <button
-        class="modal-backdrop"
-        tabindex="-1"
-        on:click={close}
-        aria-label="Close logs"
-    ></button>
-</div>
+
+    <div slot="actions">
+        <button class="btn btn-sm btn-tonal" on:click={close}>Close</button>
+    </div>
+</md-dialog>

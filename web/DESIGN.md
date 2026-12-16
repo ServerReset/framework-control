@@ -10,7 +10,9 @@ the interactive controls come from Google's own Material Web components.
   Expressive implementation: buttons, icon buttons, switches, checkboxes,
   cards, menus and more. The app uses the gb button/icon-button styles plus
   `<md-gb-switch>` and `<md-gb-checkbox>`.
-- **`<md-slider>`** comes from the base `@material/web` slider.
+- **`<md-slider>`** comes from the base `@material/web` slider, and
+  **`<md-dialog>`** from the base package is the shell for the Settings, Logs
+  and announcement dialogs.
 - **`<md-outlined-select>`** is deliberately not used: its menu renders in a
   shadow popup that does not reliably receive pointer clicks inside the
   dashboard's stacking contexts (keyboard selection works, mouse selection
@@ -69,9 +71,10 @@ easings for layout changes. Everything is disabled under
   `.btn-tonal`, `.btn-elevated`, `.btn-outlined`, `.btn-ghost` (text).
 - **Cards**: 28px corners, 1px outline through `surface-border`. Small nested
   cards use `bg-base-200` inside a `bg-base-100` panel.
-- **Dialogs**: `.modal-box` is surface-container-high with a 28px corner and an
-  expressive entrance. `.modal-box-flush` removes padding for full-bleed
-  dialogs such as the announcement.
+- **Dialogs**: Material `<md-dialog>` shells for Settings, Logs and the
+  announcement (top-layer, native modal, M3 scrim). The lightweight overlays
+  (version mismatch, calibration) use `.modal-box`: surface-container-high,
+  28px corners and an expressive entrance.
 - **Fields**: outlined 12px inputs; switches (`.toggle`) for on/off settings,
   checkboxes for list selection.
 - **Slider**: `.range` uses primary for the filled track and handle.

@@ -2,7 +2,6 @@
     import { createEventDispatcher } from "svelte";
     import Icon from "@iconify/svelte";
     import { configStore, patch } from "../lib/config";
-    import { portal } from "../lib/portal";
     import type { Announcement } from "../lib/announcement";
 
     export let announcement: Announcement;
@@ -41,65 +40,48 @@
             saving = false;
         }
     }
-
-    function onWindowKeydown(e: KeyboardEvent) {
-        if (e.key !== "Escape") return;
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        dismiss();
-    }
 </script>
 
-<!-- Capture so Escape doesn't also reach a modal underneath (e.g. Settings). -->
-<svelte:window on:keydown|capture={onWindowKeydown} />
-
-<div class="modal modal-open" use:portal>
+<md-dialog open on:closed={() => dispatch("close")}>
     <form
-        class="modal-box modal-box-flush max-w-2xl max-h-[min(80vh,60rem)] flex flex-col overflow-hidden"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Announcement"
-        tabindex="-1"
+        slot="content"
+        id="announcement-form"
+        class="flex flex-col gap-3"
         bind:this={formEl}
         on:submit|preventDefault={dismiss}
     >
-        <div class="announcement prose prose-sm max-w-none overflow-y-auto p-6">
+        <div class="announcement prose prose-sm max-w-none">
             <!-- Sanitized by DOMPurify in lib/announcement. -->
             {@html announcement.html}
         </div>
-        <div class="border-t surface-border px-6 py-4">
-            {#if errorMessage}
-                <div class="alert alert-error py-1 px-3 text-xs mb-3">
-                    <Icon icon="mdi:alert-circle" class="w-4 h-4" />
-                    <span>{errorMessage}</span>
-                </div>
-            {/if}
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <label class="label cursor-pointer gap-2 text-xs">
-                    <md-gb-switch
-                        bind:this={hideSwitch}
-                        aria-label="Don't show announcements in the future"
-                        on:change={onHideChange}
-                    ></md-gb-switch>
-                    <span class="label-text">Don't show announcements in the future</span>
-                </label>
-                <button
-                    type="submit"
-                    class="btn btn-sm btn-tonal"
-                    disabled={saving}
-                >
-                    Close
-                </button>
+        {#if errorMessage}
+            <div class="alert alert-error py-1 px-3 text-xs">
+                <Icon icon="mdi:alert-circle" class="w-4 h-4" />
+                <span>{errorMessage}</span>
             </div>
-        </div>
+        {/if}
+        <label class="label cursor-pointer justify-start gap-2 text-xs">
+            <md-gb-switch
+                bind:this={hideSwitch}
+                aria-label="Don't show announcements in the future"
+                on:change={onHideChange}
+            ></md-gb-switch>
+            <span class="label-text"
+                >Don't show announcements in the future</span
+            >
+        </label>
     </form>
-    <button
-        class="modal-backdrop"
-        tabindex="-1"
-        on:click={dismiss}
-        aria-label="Close announcement"
-    ></button>
-</div>
+    <div slot="actions">
+        <button
+            type="submit"
+            form="announcement-form"
+            class="btn btn-sm btn-tonal"
+            disabled={saving}
+        >
+            Close
+        </button>
+    </div>
+</md-dialog>
 
 <style>
     .announcement :global(iframe) {

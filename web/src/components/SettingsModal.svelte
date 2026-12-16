@@ -11,18 +11,11 @@
     import { themes } from "../lib/themes";
     import { isLinux } from "../lib/platform";
     import { configStore, followConfig, patch } from "../lib/config";
-    import { portal } from "../lib/portal";
     import AnnouncementModal from "./AnnouncementModal.svelte";
     import { announcement } from "../lib/announcement";
     const dispatch = createEventDispatcher();
     function close() {
         dispatch("close");
-    }
-
-    function onWindowKeydown(e: KeyboardEvent) {
-        if (e.key !== "Escape" || showLogs) return;
-        e.preventDefault();
-        close();
     }
 
     let currentVersion: string;
@@ -243,33 +236,9 @@
     $: isPaused = updatesPaused;
 </script>
 
-<svelte:window on:keydown={onWindowKeydown} />
-
-<div class="modal modal-open" use:portal>
-    <div
-        class="modal-box max-w-2xl"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="settings-modal-title"
-        tabindex="-1"
-    >
-        <div class="flex items-center justify-between gap-2">
-            <h3
-                id="settings-modal-title"
-                class="font-semibold text-xl tracking-tight"
-            >
-                Settings
-            </h3>
-            <button
-                class="btn btn-sm btn-ghost btn-circle"
-                aria-label="Close settings"
-                on:click={close}
-            >
-                <Icon icon="mdi:close" class="w-5 h-5" />
-            </button>
-        </div>
-        <div class="divider mt-2 mb-4"></div>
-        <div class="space-y-4">
+<md-dialog open on:closed={close}>
+    <div slot="headline">Settings</div>
+    <div slot="content" class="space-y-4">
             <section class="flex flex-wrap items-center gap-4">
                 <div class="grow space-y-1">
                     <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -567,20 +536,11 @@
                     Sponsor
                 </a>
             </section>
-        </div>
-        <div
-            class="modal-action sticky -bottom-6 z-10 md-surface-high border-t surface-border mt-4 py-6 -mb-6"
-        >
-            <button class="btn btn-sm btn-tonal" on:click={close}>Close</button>
-        </div>
     </div>
-    <button
-        class="modal-backdrop"
-        tabindex="-1"
-        on:click={close}
-        aria-label="Close settings"
-    ></button>
-</div>
+    <div slot="actions">
+        <button class="btn btn-sm btn-tonal" on:click={close}>Close</button>
+    </div>
+</md-dialog>
 
 {#if showLogs}
     <LogsModal on:close={() => (showLogs = false)} />
