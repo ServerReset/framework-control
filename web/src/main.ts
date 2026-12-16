@@ -7,6 +7,7 @@ import '@material/web/slider/slider.js';
 import '@material/web/dialog/dialog.js';
 import '@material/web/labs/gb/components/menu/md-gb-menu.js';
 import '@material/web/labs/gb/components/menu/md-gb-menu-item.js';
+import '@material/web/labs/gb/components/card/md-gb-card.js';
 import App from './App.svelte';
 import { OpenAPI } from './api';
 import { startConfigEvents, followConfig } from './lib/config';

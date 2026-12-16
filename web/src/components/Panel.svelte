@@ -28,7 +28,7 @@
     moveNext: void;
   }>();
 
-  let cardEl: HTMLDivElement | undefined;
+  let cardEl: HTMLElement | undefined;
   let isExpanded = false;
   $: canExpand = enabled && live && !editing;
   $: if (isExpanded && !canExpand) isExpanded = false;
@@ -39,9 +39,6 @@
     "flex flex-1 items-center flex-wrap gap-x-3 gap-y-1 min-w-0";
   const bodyClass = "flex flex-col p-2 h-full";
   const editBtnClass = "btn btn-ghost btn-xs btn-circle";
-  const enabledCardClass = "bg-base-100 shadow";
-  const disabledCardClass =
-    "bg-base-200/40 shadow-none border border-dashed surface-border";
   const expandedCardClass =
     "panel-expanded fixed z-50 inset-0 m-auto flex flex-col";
 
@@ -92,14 +89,14 @@
       on:click={() => setExpanded(false)}
     ></button>
   {/if}
-  <div
+  <md-gb-card
     bind:this={cardEl}
-    class="card [container-type:inline-size] origin-top-left {isExpanded
+    color={enabled ? "elevated" : "outlined"}
+    class="[container-type:inline-size] origin-top-left w-full {isExpanded
       ? expandedCardClass
-      : 'relative h-full'} {enabled
-      ? enabledCardClass
-      : disabledCardClass} {minHeightClass} {className}"
+      : 'relative h-full'} {minHeightClass} {className}"
     class:panel-editing={editing}
+    class:opacity-70={!enabled}
   >
     {#if canExpand}
       <div class="absolute top-[0.62rem] right-2 z-10">
@@ -218,7 +215,7 @@
         </div>
       {/if}
     </div>
-  </div>
+  </md-gb-card>
 </div>
 
 <style>
