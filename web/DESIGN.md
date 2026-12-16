@@ -19,14 +19,18 @@ the interactive controls come from Google's own Material Web components.
   variant), so the coloured dot carries the warning/success/neutral meaning
   and the text stays plain. The actionable "What's new" item is a real
   `<md-assist-chip>`.
-- **`<md-outlined-select>`** is deliberately not used: its menu renders in a
-  shadow popup that does not reliably receive pointer clicks inside the
-  dashboard's stacking contexts (keyboard selection works, mouse selection
-  does not). The three select fields stay daisyUI and keep the M3 styling.
+- **`<md-outlined-select>`** with `<md-select-option>` is used for every select
+  field (dashboard control, framework_tool version, fan auto-switch). Options
+  must provide their label as slotted `<div slot="headline">` content; the
+  headline attribute alone does not render. Options that load asynchronously
+  also set `selected` on the matching option, because the select's `value`
+  setter runs before the options exist.
 - **Menus**: the MultiSelect and FanProfileMenu popups are real `<md-gb-menu>`
   popovers (CSS anchor positioning, `showPopover()`/`hidePopover()`).
   MultiSelect rows are `<md-gb-menu-item>`; FanProfileMenu keeps its custom
   drag/rename rows slotted inside the menu surface.
+- The MultiSelect trigger keeps a small daisyUI pill for each selected sensor:
+  it lives inside a `<button>`, so it cannot itself be a Material chip.
 - **`labs/gb/styles/m3.css`** supplies the official M3 system tokens
   (typescale, shape, elevation, motion). The app only overrides the colour
   roles, bridging them to the active daisyUI theme in `app.css`.

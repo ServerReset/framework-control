@@ -361,23 +361,28 @@
             <div class="border-t surface-border mt-1 pt-2 px-1 flex flex-col gap-1.5">
                 <div class="text-xs opacity-60">Switch automatically</div>
                 {#each SOURCES as s (s.key)}
-                    <label class="flex items-center justify-between gap-2">
+                    <div class="flex items-center justify-between gap-2">
                         <span class="inline-flex items-center gap-1.5 text-xs">
                             <Icon icon={s.icon} class="w-3.5 h-3.5 opacity-70" />
                             {s.label}
                         </span>
-                        <select
-                            class="select select-xs select-bordered w-32"
+                        <md-outlined-select
+                            class="w-32"
+                            label={s.label}
                             value={auto[s.key] ?? ""}
                             on:change={(e) =>
                                 setAuto(s.key, e.currentTarget.value)}
                         >
-                            <option value="">Don't switch</option>
+                            <md-select-option value="">
+                                <div slot="headline">Don't switch</div>
+                            </md-select-option>
                             {#each profiles as p (p.id)}
-                                <option value={p.id}>{p.name}</option>
+                                <md-select-option value={p.id}>
+                                    <div slot="headline">{p.name}</div>
+                                </md-select-option>
                             {/each}
-                        </select>
-                    </label>
+                        </md-outlined-select>
+                    </div>
                 {/each}
             </div>
         </md-gb-menu>

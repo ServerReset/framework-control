@@ -396,22 +396,24 @@
                 on:change={rateLimitChange}
             >
                 <svelte:fragment slot="header-trailing">
-                    <button
-                        class="badge badge-ghost badge-sm select-none"
+                    <md-assist-chip
+                        label={socThresholdPct != null
+                            ? `≤ SoC ${socThresholdPct}%`
+                            : "SoC"}
+                        class="select-none"
                         class:opacity-60={!rateEnabled}
                         disabled={!rateEnabled}
-                        aria-label="Set state of charge threshold"
                         title="Set state of charge threshold"
                         bind:this={socChipBtn}
                         on:click={() =>
                             (socPopoverVisible = !socPopoverVisible)}
                     >
-                        {#if socThresholdPct != null}
-                            ≤ SoC {socThresholdPct}%
-                        {:else}
-                            SoC
-                        {/if}
-                    </button>
+                        <Icon
+                            slot="icon"
+                            icon="mdi:battery-charging-wireless"
+                            class="w-4 h-4"
+                        />
+                    </md-assist-chip>
                 </svelte:fragment>
             </UiControlCard>
             <div

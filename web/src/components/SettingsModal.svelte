@@ -177,6 +177,11 @@
         }
     }
 
+    async function onToolSelectChange(event: Event) {
+        toolSelection = (event.currentTarget as HTMLSelectElement).value;
+        await onToolVersionChange();
+    }
+
     async function onToolVersionChange() {
         toolBusy = true;
         toolError = null;
@@ -461,25 +466,40 @@
                         </p>
                     {/if}
                 </div>
-                <select
-                    class="select select-sm surface-border"
-                    bind:value={toolSelection}
-                    on:change={onToolVersionChange}
+                <md-outlined-select
+                    class="min-w-[12rem]"
+                    label="framework_tool"
+                    value={toolSelection}
                     disabled={!toolVersions || toolBusy}
-                    aria-label="Select framework_tool version"
+                    on:change={onToolSelectChange}
                 >
-                    <option value=""
-                        >Latest{toolVersions?.latest_tag
-                            ? ` (${toolVersions.latest_tag})`
-                            : ""}</option
+                    <md-select-option
+                        value=""
+                        selected={toolSelection === ""}
                     >
+                        <div slot="headline">
+                            Latest{toolVersions?.latest_tag
+                                ? ` (${toolVersions.latest_tag})`
+                                : ""}
+                        </div>
+                    </md-select-option>
                     {#if toolSelection === TOOL_UNKNOWN}
-                        <option value={TOOL_UNKNOWN}>Unknown</option>
+                        <md-select-option
+                            value={TOOL_UNKNOWN}
+                            selected={toolSelection === TOOL_UNKNOWN}
+                        >
+                            <div slot="headline">Unknown</div>
+                        </md-select-option>
                     {/if}
                     {#each toolTags as tag (tag)}
-                        <option value={tag}>{tag}</option>
+                        <md-select-option
+                            value={tag}
+                            selected={toolSelection === tag}
+                        >
+                            <div slot="headline">{tag}</div>
+                        </md-select-option>
                     {/each}
-                </select>
+                </md-outlined-select>
             </section>
             <div class="divider opacity-80"></div>
             <section class="flex items-center justify-between gap-4">

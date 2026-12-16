@@ -136,7 +136,10 @@
               {title}
             </h2>
             {#if !enabled}
-              <span class="badge badge-ghost badge-sm opacity-60">Disabled</span>
+              <span class="status-label opacity-60">
+                <md-gb-badge class="status-dot dot-neutral"></md-gb-badge>
+                Disabled
+              </span>
             {/if}
             {#if enabled}
               <slot name="header" />

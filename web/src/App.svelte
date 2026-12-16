@@ -315,7 +315,12 @@
                 <Icon icon="mdi:cursor-move" class="w-4 h-4 opacity-60" />
                 <span class="font-medium">Editing layout</span>
                 {#if disabledCount > 0}
-                    <span class="badge badge-sm">{disabledCount} disabled</span>
+                    <span class="status-label">
+                        <md-gb-badge
+                            class="status-dot dot-neutral"
+                        ></md-gb-badge>
+                        {disabledCount} disabled
+                    </span>
                 {/if}
                 {#if layoutError}
                     <span class="text-error text-xs">{layoutError}</span>

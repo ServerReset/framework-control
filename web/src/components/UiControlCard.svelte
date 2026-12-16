@@ -188,22 +188,26 @@
         {/if}
         {#if variant === "select"}
             <div class="flex-1 flex items-center">
-                <select
-                    class="select select-sm select-bordered w-full"
-                    aria-label={label}
-                    bind:value
+                <md-outlined-select
+                    class="w-full"
+                    label={label}
+                    value={String(value ?? "")}
                     on:change={handleSelectChange}
                     disabled={hasEnabled && !enabled}
                 >
                     {#if value != null && value !== "" && !options.includes(String(value))}
-                        <option value={String(value)}>
-                            {String(value)} (unavailable)
-                        </option>
+                        <md-select-option value={String(value)}>
+                            <div slot="headline">
+                                {String(value)} (unavailable)
+                            </div>
+                        </md-select-option>
                     {/if}
                     {#each options as opt (opt)}
-                        <option value={opt}>{opt}</option>
+                        <md-select-option value={opt}>
+                            <div slot="headline">{opt}</div>
+                        </md-select-option>
                     {/each}
-                </select>
+                </md-outlined-select>
             </div>
         {:else}
             <div
