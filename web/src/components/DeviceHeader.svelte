@@ -227,11 +227,12 @@
                                 class="absolute inset-0 w-full h-full object-cover"
                             />
                         </div>
-                        <h2
+                        <svelte:element
+                            this={healthy ? "h1" : "h2"}
                             class="text-2xl lg:text-3xl font-semibold tracking-tight min-w-0 truncate"
                         >
                             {displayTitle}
-                        </h2>
+                        </svelte:element>
                         <div class="flex items-center gap-1 ml-auto shrink-0">
                             {#if cliPresent}
                                 <button

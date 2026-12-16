@@ -156,6 +156,7 @@
                     <input
                         type="checkbox"
                         class="toggle toggle-xs"
+                        aria-label={hasEnabled ? `Enable ${label}` : "Enabled"}
                         bind:checked={enabled}
                         on:change={handleToggle}
                     />
@@ -187,6 +188,7 @@
             <div class="flex-1 flex items-center">
                 <select
                     class="select select-sm select-bordered w-full"
+                    aria-label={label}
                     bind:value
                     on:change={handleSelectChange}
                     disabled={hasEnabled && !enabled}
@@ -227,6 +229,7 @@
                     {max}
                     {step}
                     {disabled}
+                    aria-label={label}
                     bind:value
                     class="range range-sm w-full relative z-20"
                     class:pointer-events-none={disabled}
