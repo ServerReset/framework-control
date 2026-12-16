@@ -6,13 +6,13 @@ Expressive product. daisyUI still provides the component classes and themes;
 
 ## Where things live
 
-| File | Role |
-| --- | --- |
-| `src/app.css` | M3 token layer, colour-role mapping, Material component overrides, small helpers |
-| `theme.config.js` | daisyUI themes (Light/Dark are M3 tonal palettes; the rest are expressive alternates) |
-| `src/lib/themes.ts` | Theme preference (`system`/`light`/`dark`/…) and system-theme listener |
-| `index.html` | Roboto Flex / Inter font loading |
-| `src/components/SettingsModal.svelte` | Live theme-preview picker |
+| File                                  | Role                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
+| `src/app.css`                         | M3 token layer, colour-role mapping, Material component overrides, small helpers      |
+| `theme.config.js`                     | daisyUI themes (Light/Dark are M3 tonal palettes; the rest are expressive alternates) |
+| `src/lib/themes.ts`                   | Theme preference (`system`/`light`/`dark`/…) and system-theme listener                |
+| `index.html`                          | Roboto Flex / Inter font loading                                                      |
+| `src/components/SettingsModal.svelte` | Live theme-preview picker                                                             |
 
 ## Colour
 
@@ -56,7 +56,7 @@ easings for layout changes. Everything is disabled under
 - **Slider**: `.range` uses primary for the filled track and handle.
 - **Charts**: SVG series use `stroke-linecap="round"` so lines stay soft.
 
-Component overrides live *outside* `@layer components` on purpose: they must
+Component overrides live _outside_ `@layer components` on purpose: they must
 win over daisyUI's component layer, while Tailwind utilities can still be used
 for deliberate one-offs.
 
