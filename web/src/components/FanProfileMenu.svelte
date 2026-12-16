@@ -235,6 +235,7 @@
                 </button>
             </div>
             {#each profiles as p (p.id)}
+                <md-gb-menu-item>
                 <div
                     class="group flex items-center gap-1 min-h-7 rounded-btn hover:bg-base-200"
                     class:bg-base-200={p.id === active?.id}
@@ -354,6 +355,7 @@
                         </button>
                     {/if}
                 </div>
+                </md-gb-menu-item>
             {/each}
 
             <div class="border-t surface-border mt-1 pt-2 px-1 flex flex-col gap-1.5">
