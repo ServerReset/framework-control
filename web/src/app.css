@@ -68,16 +68,8 @@ body {
 	--md-on-primary-container: color-mix(in oklab, oklch(var(--p)) 70%, oklch(var(--bc)));
 	--md-secondary: oklch(var(--s));
 	--md-on-secondary: oklch(var(--sc));
-	--md-secondary-container: color-mix(
-		in oklab,
-		oklch(var(--s)) 18%,
-		oklch(var(--b1))
-	);
-	--md-on-secondary-container: color-mix(
-		in oklab,
-		oklch(var(--bc)) 82%,
-		oklch(var(--s))
-	);
+	--md-secondary-container: color-mix(in oklab, oklch(var(--s)) 18%, oklch(var(--b1)));
+	--md-on-secondary-container: color-mix(in oklab, oklch(var(--bc)) 82%, oklch(var(--s)));
 	--md-tertiary: oklch(var(--a));
 	--md-on-tertiary: oklch(var(--ac));
 	--md-tertiary-container: color-mix(in oklab, oklch(var(--a)) 22%, oklch(var(--b1)));
@@ -99,11 +91,7 @@ body {
 	--md-surface-container-high: color-mix(in oklab, oklch(var(--b1)) 94%, oklch(var(--bc)));
 	--md-surface-container-highest: color-mix(in oklab, oklch(var(--b1)) 88%, oklch(var(--bc)));
 	--md-on-surface: oklch(var(--bc));
-	--md-on-surface-variant: color-mix(
-		in oklab,
-		oklch(var(--bc)) 76%,
-		oklch(var(--b1))
-	);
+	--md-on-surface-variant: color-mix(in oklab, oklch(var(--bc)) 76%, oklch(var(--b1)));
 	--md-outline: var(--surface-border, color-mix(in oklab, oklch(var(--bc)) 24%, oklch(var(--b1))));
 	--md-outline-variant: color-mix(in oklab, oklch(var(--bc)) 14%, oklch(var(--b1)));
 	--md-inverse-surface: oklch(var(--bc));
@@ -133,15 +121,11 @@ body {
 	--md-sys-color-on-surface-variant: var(--md-on-surface-variant);
 	--md-sys-color-surface-dim: var(--md-surface-dim);
 	--md-sys-color-surface-bright: var(--md-surface-bright);
-	--md-sys-color-surface-container-lowest: var(
-		--md-surface-container-lowest
-	);
+	--md-sys-color-surface-container-lowest: var(--md-surface-container-lowest);
 	--md-sys-color-surface-container-low: var(--md-surface-container-low);
 	--md-sys-color-surface-container: var(--md-surface-container);
 	--md-sys-color-surface-container-high: var(--md-surface-container-high);
-	--md-sys-color-surface-container-highest: var(
-		--md-surface-container-highest
-	);
+	--md-sys-color-surface-container-highest: var(--md-surface-container-highest);
 	--md-sys-color-outline: var(--md-outline);
 	--md-sys-color-outline-variant: var(--md-outline-variant);
 	--md-sys-color-inverse-surface: var(--md-inverse-surface);
@@ -701,4 +685,3 @@ md-gb-badge.dot-success::part(badge) {
 		scroll-behavior: auto !important;
 	}
 }
-
