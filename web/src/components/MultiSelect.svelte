@@ -13,7 +13,7 @@
   const dispatch = createEventDispatcher<{ change: string[] }>();
   let isOpen = false;
   let rootEl: HTMLDivElement;
-  let menuEl: HTMLDivElement;
+  let menuEl: HTMLElement;
   let alignEnd = true; // true → right aligned (`dropdown-end`), false → left aligned
   let alignmentDone = false;
 
@@ -114,7 +114,7 @@
   bind:this={rootEl}
 >
   <button
-    class="btn btn-xs btn-ghost gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base-100 focus-visible:bg-base-200"
+    class="btn btn-xs btn-ghost gap-1"
     aria-haspopup="listbox"
     aria-expanded={isOpen}
     aria-controls={menuId}

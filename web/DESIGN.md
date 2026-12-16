@@ -17,6 +17,10 @@ the interactive controls come from Google's own Material Web components.
   shadow popup that does not reliably receive pointer clicks inside the
   dashboard's stacking contexts (keyboard selection works, mouse selection
   does not). The three select fields stay daisyUI and keep the M3 styling.
+- **Menus** stay daisyUI: `md-gb-menu` is a popover-based element that expects
+  CSS anchor positioning and top-layer management. The existing dropdowns
+  already handle alignment, outside-click and keyboard focus, so they keep the
+  M3-styled daisyUI shell.
 - **`labs/gb/styles/m3.css`** supplies the official M3 system tokens
   (typescale, shape, elevation, motion). The app only overrides the colour
   roles, bridging them to the active daisyUI theme in `app.css`.
