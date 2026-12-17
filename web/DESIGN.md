@@ -91,13 +91,14 @@ easings for layout changes. Everything is disabled under
   `.btn-tonal`, `.btn-elevated`, `.btn-outlined`, `.btn-ghost` (text).
 - **Cards**: 28px corners, 1px outline through `surface-border`. Small nested
   cards use `bg-base-200` inside a `bg-base-100` panel.
-- **Dialogs**: Material `<md-dialog>` shells for Settings, Logs and the
-  announcement (top-layer, native modal, M3 scrim). The lightweight overlays
-  (version mismatch, calibration) use `.modal-box`: surface-container-high,
-  28px corners and an expressive entrance.
-- **Fields**: outlined 12px inputs; switches (`.toggle`) for on/off settings,
-  checkboxes for list selection.
-- **Slider**: `.range` uses primary for the filled track and handle.
+- **Dialogs**: Material `<md-dialog>` shells for Settings, Logs, the
+  announcement and the blocking version-mismatch gate (its `cancel` event is
+  prevented, so Escape and scrim clicks do nothing). The calibration overlay
+  uses `.modal-box`: surface-container-high, 28px corners and an expressive
+  entrance.
+- **Fields**: `<md-outlined-text-field>` for real fields; `<md-gb-switch>` for
+  on/off settings and `<md-gb-checkbox>` for list selection.
+- **Slider**: `<md-slider>` with primary for the filled track and handle.
 - **Charts**: SVG series use `stroke-linecap="round"` so lines stay soft.
 
 Component overrides live _outside_ `@layer components` on purpose: they must
