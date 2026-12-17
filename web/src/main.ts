@@ -3,6 +3,8 @@ import './lib/m3-vendor.css';
 import '@material/web/labs/gb/styles/m3.css';
 import '@material/web/labs/gb/components/switch/md-gb-switch.js';
 import '@material/web/labs/gb/components/checkbox/md-gb-checkbox.js';
+import '@material/web/labs/gb/components/button/md-gb-button.js';
+import '@material/web/labs/gb/components/iconbutton/md-gb-icon-button.js';
 import '@material/web/slider/slider.js';
 import '@material/web/dialog/dialog.js';
 import '@material/web/divider/divider.js';

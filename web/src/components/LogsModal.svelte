@@ -153,29 +153,32 @@
     <div slot="content" class="flex flex-col gap-3">
         <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs opacity-70 mr-2">Filter:</span>
-            <button
-                class="btn btn-xs {showErrors ? 'btn-error' : 'btn-ghost'}"
+            <md-gb-button
+                color={showErrors ? "filled" : "text"}
+                size="xs"
                 on:click={() =>
                     toggleFilter((v) => (showErrors = v), showErrors)}
             >
-                <Icon icon="mdi:alert-circle" class="w-3 h-3" />
+                <Icon icon="mdi:alert-circle" class="w-3.5 h-3.5" />
                 Errors
-            </button>
-            <button
-                class="btn btn-xs {showWarnings ? 'btn-warning' : 'btn-ghost'}"
+            </md-gb-button>
+            <md-gb-button
+                color={showWarnings ? "filled" : "text"}
+                size="xs"
                 on:click={() =>
                     toggleFilter((v) => (showWarnings = v), showWarnings)}
             >
-                <Icon icon="mdi:alert" class="w-3 h-3" />
+                <Icon icon="mdi:alert" class="w-3.5 h-3.5" />
                 Warnings
-            </button>
-            <button
-                class="btn btn-xs {showInfo ? 'btn-info' : 'btn-ghost'}"
+            </md-gb-button>
+            <md-gb-button
+                color={showInfo ? "filled" : "text"}
+                size="xs"
                 on:click={() => toggleFilter((v) => (showInfo = v), showInfo)}
             >
-                <Icon icon="mdi:information" class="w-3 h-3" />
+                <Icon icon="mdi:information" class="w-3.5 h-3.5" />
                 Info
-            </button>
+            </md-gb-button>
         </div>
 
         {#if loading}
@@ -211,6 +214,6 @@
     </div>
 
     <div slot="actions">
-        <button class="btn btn-sm btn-tonal" on:click={close}>Close</button>
+        <md-gb-button color="tonal" size="sm" on:click={close}>Close</md-gb-button>
     </div>
 </md-dialog>

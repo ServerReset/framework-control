@@ -52,14 +52,15 @@
         <div
           class="sticky top-0 z-10 bg-base-200 flex items-center justify-between pb-1 gap-2"
         >
-          <button
-            class="btn btn-xs btn-ghost gap-1"
+          <md-gb-button
+            color="text"
+            size="xs"
             on:click={closeSettings}
             aria-label="Back to graph"
           >
-            <Icon icon="mdi:arrow-left" class="text-base" />
+            <Icon icon="mdi:arrow-left" class="w-4 h-4" />
             Back
-          </button>
+          </md-gb-button>
           <slot name="settings-top-right" {openSettings} {closeSettings} />
         </div>
         <slot name="settings" {openSettings} {closeSettings} />

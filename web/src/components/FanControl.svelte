@@ -107,9 +107,9 @@
     );
     let pollTipVisible = false;
     $: if (activeFan === "all") pollTipVisible = false;
-    let downRateEnableBtn: HTMLButtonElement;
+    let downRateEnableBtn: HTMLElement;
     let downRateEnableTipVisible = false;
-    let downRateDisableBtn: HTMLButtonElement;
+    let downRateDisableBtn: HTMLElement;
     let downRateDisableTipVisible = false;
 
     function probeColor(custom: boolean) {
@@ -1073,8 +1073,11 @@
                     </div>
                 </div>
                 <div class="flex gap-2">
-                    <button
-                        class={`btn btn-xs btn-ghost`}
+                    <md-gb-icon-button
+                        color="standard"
+                        size="xs"
+                        type="toggle"
+                        selected={showLive}
                         on:click={toggleLive}
                         aria-label="Toggle live RPM overlay"
                         aria-pressed={showLive}
@@ -1082,24 +1085,26 @@
                     >
                         <Icon
                             icon="mdi:speedometer"
-                            class={`text-base ${showLive ? "text-success" : ""}`}
+                            class={`w-5 h-5 ${showLive ? "text-success" : ""}`}
                         />
-                    </button>
-                    <button
-                        class="btn btn-xs btn-ghost"
+                    </md-gb-icon-button>
+                    <md-gb-icon-button
+                        color="standard"
+                        size="xs"
                         on:click={openSettings}
                         aria-label="Open settings"
                     >
-                        <Icon icon="mdi:cog-outline" class="text-base" />
-                    </button>
-                    <button
-                        class="btn btn-xs gap-1"
+                        <Icon icon="mdi:cog-outline" class="w-5 h-5" />
+                    </md-gb-icon-button>
+                    <md-gb-button
+                        color="text"
+                        size="xs"
                         on:click={resetCurvePointsToDefaults}
                         aria-label="Reset"
                     >
-                        <Icon icon="mdi:backup-restore" class="text-base" />
+                        <Icon icon="mdi:backup-restore" class="w-4 h-4" />
                         Reset
-                    </button>
+                    </md-gb-button>
                 </div>
             </svelte:fragment>
 
@@ -1375,14 +1380,15 @@
 
             <svelte:fragment slot="settings-top-right">
                 <div class="flex gap-2">
-                    <button
-                        class="btn btn-xs gap-1"
+                    <md-gb-button
+                        color="text"
+                        size="xs"
                         on:click={resetCurveSettingsToDefaults}
                         aria-label="Reset"
                     >
-                        <Icon icon="mdi:backup-restore" class="text-base" />
+                        <Icon icon="mdi:backup-restore" class="w-4 h-4" />
                         Reset
-                    </button>
+                    </md-gb-button>
                 </div>
             </svelte:fragment>
 
@@ -1456,8 +1462,9 @@
                             class="relative"
                             class:hidden={rateLimitDownEnabled}
                         >
-                            <button
-                                class="btn btn-ghost btn-xs btn-square"
+                            <md-gb-icon-button
+                                color="standard"
+                                size="xs"
                                 aria-label="Set a separate spin-down rate"
                                 bind:this={downRateEnableBtn}
                                 on:mouseenter={() =>
@@ -1474,7 +1481,7 @@
                                     icon="mdi:call-split"
                                     class="w-4 h-4"
                                 />
-                            </button>
+                            </md-gb-icon-button>
                             <div
                                 use:tooltip={{
                                     anchor: downRateEnableBtn,
@@ -1503,8 +1510,9 @@
                             }}
                         >
                             <div slot="label-trailing" class="relative">
-                                <button
-                                    class="btn btn-ghost btn-xs btn-square"
+                                <md-gb-icon-button
+                                    color="standard"
+                                    size="xs"
                                     aria-label="Use one rate for both directions"
                                     bind:this={downRateDisableBtn}
                                     on:mouseenter={() =>
@@ -1521,7 +1529,7 @@
                                         icon="mdi:call-merge"
                                         class="w-4 h-4"
                                     />
-                                </button>
+                                </md-gb-icon-button>
                                 <div
                                     use:tooltip={{
                                         anchor: downRateDisableBtn,
@@ -1542,13 +1550,14 @@
                         <div class="text-xs opacity-70">
                             Calibration aligns live RPM to duty curve.
                         </div>
-                        <button
-                            class="btn btn-sm bg-base-100 border surface-border"
+                        <md-gb-button
+                            color="outlined"
+                            size="sm"
                             on:click={openCalibration}
                             aria-label="Recalibrate fans"
                         >
                             Recalibrate
-                        </button>
+                        </md-gb-button>
                     </div>
                 </div>
             </svelte:fragment>

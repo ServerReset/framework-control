@@ -114,8 +114,10 @@
 />
 
 <div class="relative" bind:this={rootEl}>
-  <button
-    class="btn btn-xs btn-ghost gap-1"
+  <md-gb-button
+    color="text"
+    size="xs"
+    class="gap-1"
     style={`anchor-name: --ms-anchor-${instanceId}`}
     aria-haspopup="listbox"
     aria-expanded={isOpen}
@@ -144,7 +146,7 @@
         stroke-width="1.5"
       />
     </svg>
-  </button>
+  </md-gb-button>
 
   <md-gb-menu
     popover="manual"
@@ -162,15 +164,14 @@
     <div
       class="flex items-center justify-between gap-2 sticky top-0 md-surface-high z-10 px-2 pt-2 pb-2 border-b surface-border"
     >
-      <button
-        type="button"
-        class="btn btn-xs"
-        on:click|stopPropagation={selectAll}>Select all</button
+      <md-gb-button
+        size="xs"
+        on:click|stopPropagation={selectAll}>Select all</md-gb-button
       >
-      <button
-        type="button"
-        class="btn btn-xs btn-ghost"
-        on:click|stopPropagation={clearAll}>Clear</button
+      <md-gb-button
+        color="text"
+        size="xs"
+        on:click|stopPropagation={clearAll}>Clear</md-gb-button
       >
     </div>
     {#each items as it (it)}

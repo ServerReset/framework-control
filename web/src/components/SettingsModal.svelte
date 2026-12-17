@@ -331,20 +331,23 @@
                     {#if isPaused || newVersionAvailable}
                         <div class="flex items-center gap-2">
                             {#if isPaused}
-                                <button
-                                    class="btn btn-sm btn-primary"
+                                <md-gb-button
+                                    color="filled"
+                                    size="sm"
                                     on:click={unpauseUpdates}
                                 >
                                     Unpause
-                                </button>
+                                </md-gb-button>
                             {:else if newVersionAvailable}
-                                <button
-                                    class="btn btn-sm btn-ghost"
+                                <md-gb-button
+                                    color="text"
+                                    size="sm"
                                     on:click={pauseUpdates}
-                                    disabled={applying}>Pause</button
+                                    disabled={applying}>Pause</md-gb-button
                                 >
-                                <button
-                                    class="btn btn-sm btn-primary"
+                                <md-gb-button
+                                    color="filled"
+                                    size="sm"
                                     on:click={() => {
                                         if (!applying) applyUpdate();
                                     }}
@@ -359,7 +362,7 @@
                                         <Icon icon="mdi:download" class="w-4 h-4" />
                                         Install
                                     {/if}
-                                </button>
+                                </md-gb-button>
                             {/if}
                         </div>
                     {/if}
@@ -540,10 +543,14 @@
                         View recent service logs for troubleshooting
                     </p>
                 </div>
-                <button class="btn btn-sm btn-tonal" on:click={() => (showLogs = true)}>
+                <md-gb-button
+                    color="tonal"
+                    size="sm"
+                    on:click={() => (showLogs = true)}
+                >
                     <Icon icon="mdi:text-box-search-outline" class="w-4 h-4" />
                     View Logs
-                </button>
+                </md-gb-button>
             </section>
             <md-divider class="my-4"></md-divider>
             <section class="flex items-center justify-between gap-4">
@@ -569,7 +576,7 @@
             </section>
     </div>
     <div slot="actions">
-        <button class="btn btn-sm btn-tonal" on:click={close}>Close</button>
+        <md-gb-button color="tonal" size="sm" on:click={close}>Close</md-gb-button>
     </div>
 </md-dialog>
 

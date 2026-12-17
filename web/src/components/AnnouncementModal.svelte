@@ -72,14 +72,14 @@
         </label>
     </form>
     <div slot="actions">
-        <button
-            type="submit"
-            form="announcement-form"
-            class="btn btn-sm btn-tonal"
+        <md-gb-button
+            color="tonal"
+            size="sm"
             disabled={saving}
+            on:click={() => formEl?.requestSubmit()}
         >
             Close
-        </button>
+        </md-gb-button>
     </div>
 </md-dialog>
 

@@ -35,7 +35,7 @@
     let renameInput: HTMLInputElement;
     let confirmDeleteId: string | null = null;
     let alignEnd = true;
-    let infoBtn: HTMLButtonElement;
+    let infoBtn: HTMLElement;
     let infoTipVisible = false;
     let dragId: string | null = null;
     let dropTargetId: string | null = null;
@@ -173,9 +173,10 @@
 />
 
 <div class="relative" bind:this={rootEl}>
-    <button
-        type="button"
-        class="btn btn-xs border surface-border gap-1 flex-nowrap max-w-[8rem] font-normal"
+    <md-gb-button
+        color="outlined"
+        size="xs"
+        class="max-w-[8rem]"
         style={`anchor-name: ${anchorName}`}
         aria-haspopup="menu"
         aria-expanded={isOpen}
@@ -197,7 +198,7 @@
                 class="w-3 h-3 shrink-0 opacity-70"
             />
         </span>
-    </button>
+    </md-gb-button>
 
     {#if isOpen}
         <md-gb-menu
@@ -209,9 +210,9 @@
         >
             <div class="flex items-center gap-1 px-1 pb-1 text-xs">
                 <span class="opacity-60">Fan profiles</span>
-                <button
-                    type="button"
-                    class="btn btn-ghost btn-xs p-0.5 min-h-0 h-auto"
+                <md-gb-icon-button
+                    color="standard"
+                    size="xs"
                     aria-label="About fan profiles"
                     bind:this={infoBtn}
                     on:mouseenter={() => (infoTipVisible = true)}
@@ -221,18 +222,19 @@
                 >
                     <Icon
                         icon="mdi:information-outline"
-                        class="w-3.5 h-3.5 opacity-70"
+                        class="w-4 h-4 opacity-70"
                     />
-                </button>
-                <button
-                    type="button"
-                    class="btn btn-ghost btn-xs btn-square ml-auto"
+                </md-gb-icon-button>
+                <md-gb-icon-button
+                    color="standard"
+                    size="xs"
+                    class="ml-auto"
                     aria-label="New profile from current settings"
                     title="New profile from current settings"
                     on:click={createProfile}
                 >
-                    <Icon icon="mdi:plus" class="w-3.5 h-3.5" />
-                </button>
+                    <Icon icon="mdi:plus" class="w-4 h-4" />
+                </md-gb-icon-button>
             </div>
             {#each profiles as p (p.id)}
                 <md-gb-menu-item>
@@ -283,24 +285,27 @@
                         <span class="flex-1 min-w-0 px-2 py-1 truncate text-xs"
                             >Delete “{p.name}”?</span
                         >
-                        <button
-                            type="button"
-                            class="btn btn-ghost btn-xs btn-square text-error"
+                        <md-gb-icon-button
+                            color="standard"
+                            size="xs"
                             aria-label="Confirm delete {p.name}"
                             title="Delete"
                             on:click={() => deleteProfile(p.id)}
                         >
-                            <Icon icon="mdi:trash-can" class="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                            type="button"
-                            class="btn btn-ghost btn-xs btn-square"
+                            <Icon
+                                icon="mdi:trash-can"
+                                class="w-4 h-4 text-error"
+                            />
+                        </md-gb-icon-button>
+                        <md-gb-icon-button
+                            color="standard"
+                            size="xs"
                             aria-label="Cancel delete"
                             title="Cancel"
                             on:click={() => (confirmDeleteId = null)}
                         >
-                            <Icon icon="mdi:close" class="w-3.5 h-3.5" />
-                        </button>
+                            <Icon icon="mdi:close" class="w-4 h-4" />
+                        </md-gb-icon-button>
                     {:else}
                         <button
                             type="button"
@@ -326,18 +331,18 @@
                                 </span>
                             {/each}
                         </button>
-                        <button
-                            type="button"
-                            class="btn btn-ghost btn-xs btn-square opacity-50 hover:opacity-100"
+                        <md-gb-icon-button
+                            color="standard"
+                            size="xs"
                             aria-label="Rename {p.name}"
                             title="Rename"
                             on:click={() => startRename(p)}
                         >
-                            <Icon icon="mdi:pencil-outline" class="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                            type="button"
-                            class="btn btn-ghost btn-xs btn-square opacity-50 hover:opacity-100"
+                            <Icon icon="mdi:pencil-outline" class="w-4 h-4" />
+                        </md-gb-icon-button>
+                        <md-gb-icon-button
+                            color="standard"
+                            size="xs"
                             aria-label="Delete {p.name}"
                             title={profiles.length > 1
                                 ? "Delete"
@@ -350,9 +355,9 @@
                         >
                             <Icon
                                 icon="mdi:trash-can-outline"
-                                class="w-3.5 h-3.5"
+                                class="w-4 h-4"
                             />
-                        </button>
+                        </md-gb-icon-button>
                     {/if}
                 </div>
                 </md-gb-menu-item>

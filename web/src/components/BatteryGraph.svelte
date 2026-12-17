@@ -421,9 +421,9 @@
 			</span>
 		</div>
 		<div class="flex gap-2">
-			<button class="btn btn-xs btn-ghost" on:click={openSettings} aria-label="Open settings">
-				<Icon icon="mdi:cog-outline" class="text-base" />
-			</button>
+			<md-gb-icon-button color="standard" size="xs" on:click={openSettings} aria-label="Open settings">
+				<Icon icon="mdi:cog-outline" class="w-5 h-5" />
+			</md-gb-icon-button>
 		</div>
 	</svelte:fragment>
 

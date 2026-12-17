@@ -38,7 +38,6 @@
   const headerLeftClass =
     "flex flex-1 items-center flex-wrap gap-x-3 gap-y-1 min-w-0";
   const bodyClass = "flex flex-col p-2 h-full";
-  const editBtnClass = "btn btn-ghost btn-xs btn-circle";
   const expandedCardClass =
     "panel-expanded fixed z-50 inset-0 m-auto flex flex-col";
 
@@ -100,9 +99,9 @@
   >
     {#if canExpand}
       <div class="absolute top-[0.62rem] right-2 z-10">
-        <button
-          type="button"
-          class={editBtnClass}
+        <md-gb-icon-button
+          color="standard"
+          size="xs"
           aria-label={isExpanded ? `Restore ${title}` : `Maximize ${title}`}
           title={isExpanded ? "Restore" : "Maximize"}
           aria-expanded={isExpanded}
@@ -110,9 +109,9 @@
         >
           <Icon
             icon={isExpanded ? "mdi:arrow-collapse" : "mdi:arrow-expand"}
-            class="text-base"
+            class="w-5 h-5"
           />
-        </button>
+        </md-gb-icon-button>
       </div>
     {/if}
     <div class="{bodyClass} {isExpanded ? 'min-h-0' : ''}">
@@ -148,29 +147,29 @@
         </div>
         {#if editing}
           <div class="flex items-center gap-0.5 shrink-0">
-            <button
-              type="button"
-              class={editBtnClass}
+            <md-gb-icon-button
+              color="standard"
+              size="xs"
               aria-label="Move {title} earlier"
               title="Move earlier"
               disabled={!canMovePrev}
               on:click={() => dispatch("movePrev")}
             >
-              <Icon icon="mdi:chevron-up" class="text-base" />
-            </button>
-            <button
-              type="button"
-              class={editBtnClass}
+              <Icon icon="mdi:chevron-up" class="w-5 h-5" />
+            </md-gb-icon-button>
+            <md-gb-icon-button
+              color="standard"
+              size="xs"
               aria-label="Move {title} later"
               title="Move later"
               disabled={!canMoveNext}
               on:click={() => dispatch("moveNext")}
             >
-              <Icon icon="mdi:chevron-down" class="text-base" />
-            </button>
-            <button
-              type="button"
-              class={editBtnClass}
+              <Icon icon="mdi:chevron-down" class="w-5 h-5" />
+            </md-gb-icon-button>
+            <md-gb-icon-button
+              color="standard"
+              size="xs"
               aria-label={size === "full"
                 ? `Use half width for ${title}`
                 : `Use full width for ${title}`}
@@ -181,29 +180,29 @@
                 icon={size === "full"
                   ? "mdi:arrow-collapse-horizontal"
                   : "mdi:arrow-expand-horizontal"}
-                class="text-base"
+                class="w-5 h-5"
               />
-            </button>
+            </md-gb-icon-button>
             {#if enabled}
-              <button
-                type="button"
-                class={editBtnClass}
+              <md-gb-icon-button
+                color="standard"
+                size="xs"
                 aria-label="Disable {title}"
                 title="Disable"
                 on:click={() => dispatch("disable")}
               >
-                <Icon icon="mdi:eye-off-outline" class="text-base" />
-              </button>
+                <Icon icon="mdi:eye-off-outline" class="w-5 h-5" />
+              </md-gb-icon-button>
             {:else}
-              <button
-                type="button"
-                class={editBtnClass}
+              <md-gb-icon-button
+                color="standard"
+                size="xs"
                 aria-label="Enable {title}"
                 title="Enable"
                 on:click={() => dispatch("enable")}
               >
-                <Icon icon="mdi:eye-outline" class="text-base" />
-              </button>
+                <Icon icon="mdi:eye-outline" class="w-5 h-5" />
+              </md-gb-icon-button>
             {/if}
           </div>
         {/if}

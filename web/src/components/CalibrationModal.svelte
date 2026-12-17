@@ -191,8 +191,8 @@
 			</ul>
 		</div>
 		<div slot="actions" class="flex items-center justify-end gap-2">
-			<button class="btn btn-sm btn-tonal" on:click={() => dispatch('cancelled')}>Cancel</button>
-			<button class="btn btn-sm btn-primary" on:click={onStart}>Start calibration</button>
+			<md-gb-button color="tonal" size="sm" on:click={() => dispatch('cancelled')}>Cancel</md-gb-button>
+			<md-gb-button color="filled" size="sm" on:click={onStart}>Start calibration</md-gb-button>
 		</div>
 	{:else}
 		<div slot="headline">Calibrating fans</div>
@@ -204,7 +204,7 @@
 			<md-linear-progress value={$animatedProgress} max={100}></md-linear-progress>
 		</div>
 		<div slot="actions" class="flex items-center justify-end gap-2">
-			<button class="btn btn-sm btn-tonal" on:click={cancel}>Cancel</button>
+			<md-gb-button color="tonal" size="sm" on:click={cancel}>Cancel</md-gb-button>
 		</div>
 	{/if}
 </md-dialog>

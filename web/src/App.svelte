@@ -326,21 +326,21 @@
                     <span class="text-error text-xs">{layoutError}</span>
                 {/if}
                 <div class="flex items-center gap-2 ml-auto">
-                    <button
-                        type="button"
-                        class="btn btn-ghost btn-sm"
+                    <md-gb-button
+                        color="text"
+                        size="sm"
                         title="Restore the default panel order, enabled state, and sizes"
                         on:click={() => commitLayout([])}
                     >
                         Reset layout
-                    </button>
-                    <button
-                        type="button"
-                        class="btn btn-primary btn-sm"
+                    </md-gb-button>
+                    <md-gb-button
+                        color="filled"
+                        size="sm"
                         on:click={() => (editing = false)}
                     >
                         Done
-                    </button>
+                    </md-gb-button>
                 </div>
             </div>
         {/if}

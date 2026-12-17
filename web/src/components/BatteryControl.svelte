@@ -290,9 +290,10 @@
                         {/if}
                     </span>
                 </span>
-                <button
-                    class="absolute right-1 translate-x-1/2 btn btn-ghost btn-xs p-1 min-h-0 h-auto"
-                    type="button"
+                <md-gb-icon-button
+                    class="absolute right-1 translate-x-1/2"
+                    color="standard"
+                    size="xs"
                     aria-label="Battery health details"
                     bind:this={healthInfoBtn}
                     on:mouseenter={() => (healthTipVisible = true)}
@@ -302,9 +303,9 @@
                 >
                     <Icon
                         icon="mdi:information-outline"
-                        class="w-3.5 h-3.5 opacity-70"
+                        class="w-4 h-4 opacity-70"
                     />
-                </button>
+                </md-gb-icon-button>
             </span>
             <span class="panel-status-item">
                 <span class="panel-status-item-body">
@@ -450,8 +451,9 @@
                             rateLimitChange();
                         }}
                     />
-                    <button
-                        class="btn btn-ghost btn-xs px-2"
+                    <md-gb-button
+                        color="text"
+                        size="xs"
                         on:click={() => {
                             socThresholdPct = undefined;
                             rateLimitChange();
@@ -459,7 +461,7 @@
                         }}
                     >
                         Clear
-                    </button>
+                    </md-gb-button>
                 </div>
             </div>
         </div>

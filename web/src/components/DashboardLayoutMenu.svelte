@@ -13,10 +13,11 @@
         : "Customize dashboard layout";
 </script>
 
-<button
-    type="button"
-    class="icon-btn icon-btn-standard icon-btn-sm"
-    class:icon-btn-selected={editing}
+<md-gb-icon-button
+    color="standard"
+    size="sm"
+    type="toggle"
+    selected={editing}
     aria-label={triggerLabel}
     aria-pressed={editing}
     title={triggerLabel}
@@ -28,4 +29,4 @@
             : "mdi:view-dashboard-outline"}
         class="w-5 h-5"
     />
-</button>
+</md-gb-icon-button>

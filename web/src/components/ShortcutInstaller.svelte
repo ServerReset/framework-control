@@ -48,10 +48,9 @@
 </script>
 
 <div class="flex items-center justify-end py-1">
-    <button
-        class={!checking && shortcutsCreated
-            ? "btn btn-ghost btn-sm text-success gap-2"
-            : "btn btn-sm btn-primary"}
+    <md-gb-button
+        color={!checking && shortcutsCreated ? "text" : "filled"}
+        size="sm"
         on:click={createShortcuts}
     >
         {#if !checking && shortcutsCreated}
@@ -67,7 +66,7 @@
             />
             {isLinux() ? "Create entry" : "Create shortcuts"}
         {/if}
-    </button>
+    </md-gb-button>
 </div>
 {#if error}
     <div class="text-error text-xs mt-1">{error}</div>

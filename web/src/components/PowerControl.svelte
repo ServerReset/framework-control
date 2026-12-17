@@ -421,8 +421,9 @@
                 <div class="flex items-center">
                     {#if hasFreqLimitsMismatchWarning}
                         <div class="relative">
-                            <button
-                                class="btn btn-ghost btn-xs text-warning"
+                            <md-gb-icon-button
+                                color="standard"
+                                size="xs"
                                 aria-label="Frequency limits warning"
                                 bind:this={freqWarningBtn}
                                 on:mouseenter={() =>
@@ -432,8 +433,11 @@
                                 on:focus={() => (freqWarningTipVisible = true)}
                                 on:blur={() => (freqWarningTipVisible = false)}
                             >
-                                <Icon icon="mdi:alert-outline" class="w-4 h-4" />
-                            </button>
+                                <Icon
+                                    icon="mdi:alert-outline"
+                                    class="w-4 h-4 text-warning"
+                                />
+                            </md-gb-icon-button>
 
                             <div
                                 use:tooltip={{
@@ -453,8 +457,9 @@
                         </div>
                     {/if}
                     {#if capabilities?.supports_tdp}
-                        <button
-                            class="btn btn-ghost btn-xs"
+                        <md-gb-icon-button
+                            color="standard"
+                            size="xs"
                             aria-label={highTdpUnlocked
                                 ? "Disable high TDP values"
                                 : "Unlock higher TDP values"}
@@ -470,12 +475,13 @@
                                 icon={highTdpUnlocked
                                     ? "mdi:lock-open-variant-outline"
                                     : "mdi:lock-outline"}
-                                class="w-3.5 h-3.5"
+                                class="w-4 h-4"
                             />
-                        </button>
+                        </md-gb-icon-button>
                         {#if isWindows}
-                            <button
-                                class="btn btn-ghost btn-xs"
+                            <md-gb-icon-button
+                                color="standard"
+                                size="xs"
                                 aria-label="Remove helper"
                                 bind:this={removeBtn}
                                 on:mouseenter={() => (removeTipVisible = true)}
@@ -489,15 +495,15 @@
                                 {#if uninstallingRyzenAdj}
                                     <Icon
                                         icon="mdi:loading"
-                                        class="w-3.5 h-3.5 animate-spin"
+                                        class="w-4 h-4 animate-spin"
                                     />
                                 {:else}
                                     <Icon
                                         icon="mdi:trash-can-outline"
-                                        class="w-3.5 h-3.5"
+                                        class="w-4 h-4"
                                     />
                                 {/if}
-                            </button>
+                            </md-gb-icon-button>
                         {/if}
                     {/if}
                 </div>
@@ -596,8 +602,9 @@
                         ></span
                     >
                 </label>
-                <button
-                    class="btn btn-primary btn-sm"
+                <md-gb-button
+                    color="filled"
+                    size="sm"
                     disabled={!agreed || installingRyzenAdj}
                     on:click={installRyzenAdj}
                 >
@@ -608,7 +615,7 @@
                         <Icon icon="mdi:download-outline" class="w-4 h-4" />
                         Install
                     {/if}
-                </button>
+                </md-gb-button>
             </div>
         </div>
     {:else if !hasAnyPowerCapability}

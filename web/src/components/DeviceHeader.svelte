@@ -278,8 +278,9 @@
                                         >framework_tool missing</span
                                     >
                                 </a>
-                                <button
-                                    class="btn btn-sm btn-ghost btn-circle"
+                                <md-gb-icon-button
+                                    color="standard"
+                                    size="sm"
                                     aria-label="View logs"
                                     on:click={() => (showLogs = true)}
                                 >
@@ -287,7 +288,7 @@
                                         icon="mdi:text-box-search-outline"
                                         class="w-5 h-5"
                                     />
-                                </button>
+                                </md-gb-icon-button>
                             {/if}
                             <div
                                 use:tooltip={{
@@ -306,8 +307,10 @@
                                 {/if}
                             </div>
                             <DashboardLayoutMenu {editing} on:toggleEdit />
-                            <button
-                                class="icon-btn icon-btn-standard icon-btn-sm relative"
+                            <md-gb-icon-button
+                                color="standard"
+                                size="sm"
+                                class="relative"
                                 aria-label="Open settings"
                                 on:click={() => (showSettings = true)}
                             >
@@ -317,16 +320,20 @@
                                         class="update-dot absolute top-1 right-1 z-10 pointer-events-none animate-pulse"
                                     ></md-gb-badge>
                                 {/if}
-                            </button>
-                            <a
-                                class="icon-btn icon-btn-standard icon-btn-sm"
-                                href={repoLink}
-                                target="_blank"
-                                rel="noreferrer noopener"
+                            </md-gb-icon-button>
+                            <md-gb-icon-button
+                                color="standard"
+                                size="sm"
                                 aria-label="Open GitHub repository"
+                                on:click={() =>
+                                    window.open(
+                                        repoLink,
+                                        "_blank",
+                                        "noopener,noreferrer",
+                                    )}
                             >
                                 <Icon icon="mdi:github" class="w-5 h-5" />
-                            </a>
+                            </md-gb-icon-button>
                         </div>
                     </div>
                     {#if showSettings}
