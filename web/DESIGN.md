@@ -31,10 +31,11 @@ the interactive controls come from Google's own Material Web components.
   headline attribute alone does not render. Options that load asynchronously
   also set `selected` on the matching option, because the select's `value`
   setter runs before the options exist.
-- **Menus**: the MultiSelect and FanProfileMenu popups are real `<md-gb-menu>`
-  popovers (CSS anchor positioning, `showPopover()`/`hidePopover()`).
-  MultiSelect rows are `<md-gb-menu-item>`; FanProfileMenu keeps its custom
-  drag/rename rows slotted inside the menu surface.
+- **Menus**: the MultiSelect, FanProfileMenu and fan-scope popups are real
+  `<md-gb-menu>` popovers (CSS anchor positioning,
+  `showPopover()`/`hidePopover()`). MultiSelect and fan-scope rows are
+  `<md-gb-menu-item>`; FanProfileMenu keeps its custom drag/rename rows slotted
+  inside the menu surface.
 - The MultiSelect trigger keeps a small daisyUI pill for each selected sensor:
   it lives inside a `<button>`, so it cannot itself be a Material chip.
 - **`labs/gb/styles/m3.css`** supplies the official M3 system tokens

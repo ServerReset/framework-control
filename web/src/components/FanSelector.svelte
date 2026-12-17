@@ -15,11 +15,12 @@
     const instanceId = uid();
     const buttonId = `fan-sel-btn-${instanceId}`;
     const menuId = `fan-sel-menu-${instanceId}`;
+    const anchorName = `--fan-scope-${instanceId}`;
 
     let isOpen = false;
     let rootEl: HTMLDivElement;
     let buttonEl: HTMLElement;
-    let menuEl: HTMLDivElement;
+    let menuEl: HTMLElement;
 
     $: currentLabel =
         activeFan === "all"
@@ -29,13 +30,18 @@
 
     function close() {
         isOpen = false;
+        menuEl?.hidePopover?.();
     }
 
     async function toggle() {
         isOpen = !isOpen;
-        if (!isOpen) return;
+        if (!isOpen) {
+            menuEl?.hidePopover?.();
+            return;
+        }
         await tick();
-        const checked = menuEl?.querySelector<HTMLButtonElement>(
+        menuEl?.showPopover?.();
+        const checked = menuEl?.querySelector<HTMLElement>(
             '[aria-checked="true"]',
         );
         (checked ?? menuButtons()[0])?.focus();
@@ -47,9 +53,9 @@
         buttonEl?.focus();
     }
 
-    function menuButtons(): HTMLButtonElement[] {
+    function menuButtons(): HTMLElement[] {
         if (!menuEl) return [];
-        return Array.from(menuEl.querySelectorAll("button"));
+        return Array.from(menuEl.querySelectorAll<HTMLElement>("md-gb-menu-item"));
     }
 
     function moveFocus(delta: number) {
@@ -92,6 +98,7 @@
         color="text"
         size="xs"
         class="gap-1"
+        style={`anchor-name: ${anchorName}`}
         id={buttonId}
         aria-haspopup="menu"
         aria-expanded={isOpen}
@@ -122,54 +129,47 @@
     </md-gb-button>
 
     {#if isOpen}
-        <div
+        <md-gb-menu
+            popover="manual"
             bind:this={menuEl}
-            class="absolute left-0 top-full mt-1 p-0.5 md-surface-high rounded-box w-max min-w-full border surface-border shadow-lg"
+            class="w-max min-w-full"
             role="menu"
             aria-labelledby={buttonId}
             id={menuId}
+            style={`position-anchor: ${anchorName}; position-area: block-end span-inline-start; position-try-fallbacks: flip-block, flip-inline;`}
         >
-            <button
-                type="button"
+            <md-gb-menu-item
                 role="menuitemradio"
                 aria-checked={activeFan === "all"}
-                class={`flex items-center w-full h-6 px-2 rounded-btn text-xs text-left ${activeFan === "all" ? "md-selected" : "hover:bg-base-content/10"}`}
+                class={activeFan === "all" ? "bg-base-200" : ""}
                 on:click={() => choose("all")}
             >
                 All fans
-            </button>
+            </md-gb-menu-item>
             {#each fanLabels as label, i (i)}
-                <div
-                    class={`flex items-center h-6 rounded-btn ${activeFan === i ? "md-selected" : "hover:bg-base-content/10"}`}
-                    role="none"
+                <md-gb-menu-item
+                    role="menuitemradio"
+                    aria-checked={activeFan === i}
+                    class={activeFan === i ? "bg-base-200" : ""}
+                    on:click={() => choose(i)}
                 >
-                    <button
-                        type="button"
-                        role="menuitemradio"
-                        aria-checked={activeFan === i}
-                        class="flex-1 h-full pl-2 pr-1 text-xs text-left whitespace-nowrap"
-                        on:click={() => choose(i)}
-                    >
-                        {label}
-                    </button>
+                    <span class="flex-1 whitespace-nowrap text-left">{label}</span>
                     {#if overrideFans.has(i)}
-                        <span
-                            class="inline-flex items-center gap-0.5 pr-1.5 shrink-0"
-                        >
-                            <button
-                                type="button"
-                                role="menuitem"
-                                class="w-5 h-5 inline-flex items-center justify-center rounded-btn hover:bg-base-content/10"
+                        <span class="inline-flex items-center gap-0.5 shrink-0">
+                            <md-gb-icon-button
+                                color="standard"
+                                size="xs"
                                 aria-label="Follow all fans for {label}"
                                 title="Follow all fans"
-                                on:click={() => dispatch("clear", i)}
+                                on:click|stopPropagation={() =>
+                                    dispatch("clear", i)}
                             >
                                 <Icon
                                     icon="mdi:backup-restore"
-                                    class="text-sm opacity-80"
+                                    class="w-4 h-4 opacity-80"
                                     aria-hidden="true"
                                 />
-                            </button>
+                            </md-gb-icon-button>
                             <span
                                 class="inline-block w-1.5 h-1.5 rounded-full bg-primary"
                                 title="Custom"
@@ -177,8 +177,8 @@
                             ></span>
                         </span>
                     {/if}
-                </div>
+                </md-gb-menu-item>
             {/each}
-        </div>
+        </md-gb-menu>
     {/if}
 </div>
