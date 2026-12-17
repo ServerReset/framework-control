@@ -8,8 +8,9 @@ the interactive controls come from Google's own Material Web components.
 
 - **`@material/web` 2.5.0** is a dependency. Its `labs/gb` tree is the M3
   Expressive implementation: buttons, icon buttons, switches, checkboxes,
-  cards, menus, badges and more. The app uses the gb button/icon-button styles
-  plus `<md-gb-switch>`, `<md-gb-checkbox>`, `<md-gb-card>` and `<md-gb-badge>`.
+  cards, menus, badges, the FAB and more. The app uses the gb button/icon-button
+  styles plus `<md-gb-switch>`, `<md-gb-checkbox>`, `<md-gb-card>`,
+  `<md-gb-badge>` and `<md-gb-fab>` (the dashboard edit action).
 - **`<md-slider>`** comes from the base `@material/web` slider,
   **`<md-assist-chip>`** is the header metadata chip and the "What's new"
   action, and **`<md-dialog>`** from the base package is the shell for the
