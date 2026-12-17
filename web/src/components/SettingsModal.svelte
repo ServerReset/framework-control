@@ -406,48 +406,51 @@
                     {#each themes.options as option (option.value)}
                         {@const selected =
                             themes.normalize(theme) === option.value}
-                        <button
-                            type="button"
+                        <md-gb-card
+                            interactive
                             aria-pressed={selected}
-                            class="rounded-2xl border p-2 text-left transition-all duration-200 hover:shadow-md active:scale-[0.98] {selected
-                                ? 'border-primary'
-                                : 'border-base-content/10'}"
+                            class="w-full {selected
+                                ? 'theme-tile-selected'
+                                : ''}"
                             on:click={() => selectTheme(option.value)}
                         >
-                            <div
-                                class="h-9 overflow-hidden rounded-xl flex bg-base-100"
-                                data-theme={option.value === "system"
-                                    ? undefined
-                                    : option.value}
-                            >
-                                <span class="flex-1 bg-primary"></span>
-                                <span class="flex-1 bg-base-100"></span>
-                                <span class="flex-1 bg-base-200"></span>
-                                <span
-                                    class="w-2 bg-secondary"
-                                    aria-hidden="true"
-                                ></span>
-                                <span
-                                    class="w-2 bg-success"
-                                    aria-hidden="true"
-                                ></span>
-                                <span
-                                    class="w-2 bg-error"
-                                    aria-hidden="true"
-                                ></span>
-                            </div>
-                            <div class="mt-1 flex items-center gap-1">
-                                {#if selected}
-                                    <Icon
-                                        icon="mdi:check-circle"
-                                        class="w-3 h-3 text-primary"
-                                    />
-                                {/if}
-                                <span class="truncate text-[11px] font-medium"
-                                    >{option.label}</span
+                            <div class="p-2 text-left">
+                                <div
+                                    class="h-9 overflow-hidden rounded-xl flex bg-base-100"
+                                    data-theme={option.value === "system"
+                                        ? undefined
+                                        : option.value}
                                 >
+                                    <span class="flex-1 bg-primary"></span>
+                                    <span class="flex-1 bg-base-100"></span>
+                                    <span class="flex-1 bg-base-200"></span>
+                                    <span
+                                        class="w-2 bg-secondary"
+                                        aria-hidden="true"
+                                    ></span>
+                                    <span
+                                        class="w-2 bg-success"
+                                        aria-hidden="true"
+                                    ></span>
+                                    <span
+                                        class="w-2 bg-error"
+                                        aria-hidden="true"
+                                    ></span>
+                                </div>
+                                <div class="mt-1 flex items-center gap-1">
+                                    {#if selected}
+                                        <Icon
+                                            icon="mdi:check-circle"
+                                            class="w-3 h-3 text-primary"
+                                        />
+                                    {/if}
+                                    <span
+                                        class="truncate text-[11px] font-medium"
+                                        >{option.label}</span
+                                    >
+                                </div>
                             </div>
-                        </button>
+                        </md-gb-card>
                     {/each}
                 </div>
             </section>

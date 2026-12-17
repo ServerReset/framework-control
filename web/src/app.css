@@ -716,3 +716,9 @@ md-gb-badge.dot-success::part(badge) {
 		scroll-behavior: auto !important;
 	}
 }
+
+/* Selected theme-preview tile: tint the card outline with the primary role. */
+md-gb-card.theme-tile-selected::part(card) {
+	outline: 2px solid var(--md-primary);
+	outline-offset: -2px;
+}
