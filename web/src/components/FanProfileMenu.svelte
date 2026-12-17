@@ -32,7 +32,11 @@
     const anchorName = `--fan-profile-${uid().slice(0, 8)}`;
     let renamingId: string | null = null;
     let renameValue = "";
-    let renameInput: HTMLInputElement;
+    type TextFieldEl = HTMLElement & {
+        selectionStart: number | null;
+        selectionEnd: number | null;
+    };
+    let renameInput: TextFieldEl;
     let confirmDeleteId: string | null = null;
     let alignEnd = true;
     let infoBtn: HTMLElement;
@@ -97,7 +101,11 @@
         renamingId = p.id;
         renameValue = p.name;
         await tick();
-        renameInput?.select();
+        renameInput?.focus();
+        if (renameInput) {
+            renameInput.selectionStart = 0;
+            renameInput.selectionEnd = renameValue.length;
+        }
     }
 
     function commitRename() {
@@ -237,7 +245,13 @@
                 </md-gb-icon-button>
             </div>
             {#each profiles as p (p.id)}
-                <md-gb-menu-item>
+                <md-gb-menu-item
+                    role="menuitemradio"
+                    aria-checked={p.id === active?.id}
+                    on:click={() => {
+                        if (!renamingId && !confirmDeleteId) select(p.id);
+                    }}
+                >
                 <div
                     class="group flex items-center gap-1 min-h-7 rounded-btn hover:bg-base-200"
                     class:bg-base-200={p.id === active?.id}
@@ -271,15 +285,17 @@
                                     ? ''
                                     : 'invisible'}"
                             />
-                            <input
-                                class="flex-1 min-w-0 p-0 bg-transparent outline-none border-b border-primary"
+                            <md-outlined-text-field
+                                class="rename-field flex-1 min-w-0"
                                 maxlength={NAME_MAX}
                                 aria-label="Profile name"
                                 bind:this={renameInput}
-                                bind:value={renameValue}
+                                value={renameValue}
+                                on:input={(e) =>
+                                    (renameValue = e.currentTarget.value)}
                                 on:keydown={onRenameKeydown}
-                                on:blur={commitRename}
-                            />
+                                on:focusout={commitRename}
+                            ></md-outlined-text-field>
                         </div>
                     {:else if confirmDeleteId === p.id}
                         <span class="flex-1 min-w-0 px-2 py-1 truncate text-xs"
@@ -307,12 +323,8 @@
                             <Icon icon="mdi:close" class="w-4 h-4" />
                         </md-gb-icon-button>
                     {:else}
-                        <button
-                            type="button"
-                            role="menuitemradio"
-                            aria-checked={p.id === active?.id}
+                        <span
                             class="flex-1 min-w-0 flex items-center gap-1.5 px-2 py-1 text-left"
-                            on:click={() => select(p.id)}
                         >
                             <Icon
                                 icon="mdi:check"
@@ -330,13 +342,13 @@
                                     />
                                 </span>
                             {/each}
-                        </button>
+                        </span>
                         <md-gb-icon-button
                             color="standard"
                             size="xs"
                             aria-label="Rename {p.name}"
                             title="Rename"
-                            on:click={() => startRename(p)}
+                            on:click|stopPropagation={() => startRename(p)}
                         >
                             <Icon icon="mdi:pencil-outline" class="w-4 h-4" />
                         </md-gb-icon-button>
@@ -348,7 +360,7 @@
                                 ? "Delete"
                                 : "The last profile can't be deleted"}
                             disabled={profiles.length <= 1}
-                            on:click={() => {
+                            on:click|stopPropagation={() => {
                                 renamingId = null;
                                 confirmDeleteId = p.id;
                             }}

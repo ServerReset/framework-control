@@ -730,3 +730,10 @@ md-gb-card.theme-tile-selected::part(card) {
 	outline: 2px solid var(--md-primary);
 	outline-offset: -2px;
 }
+
+/* Compact inline Material text field for the profile rename row. */
+.rename-field {
+	--md-outlined-text-field-top-space: 4px;
+	--md-outlined-text-field-bottom-space: 4px;
+	--md-outlined-text-field-input-text-line-height: 20px;
+}
