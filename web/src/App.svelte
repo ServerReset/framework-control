@@ -346,8 +346,9 @@
         {/if}
 
         {#if items.length === 0 && !editing}
-            <div
-                class="card md-surface-container p-8 text-center"
+            <md-gb-card
+                color="filled"
+                class="md-surface-container p-8 text-center"
                 role="status"
             >
                 <Icon
@@ -358,7 +359,7 @@
                     All panels are disabled. Use the layout button in the
                     header to enable them.
                 </p>
-            </div>
+            </md-gb-card>
         {/if}
 
         <section

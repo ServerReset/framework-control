@@ -18,7 +18,7 @@
 
     let isOpen = false;
     let rootEl: HTMLDivElement;
-    let buttonEl: HTMLButtonElement;
+    let buttonEl: HTMLElement;
     let menuEl: HTMLDivElement;
 
     $: currentLabel =
@@ -87,10 +87,11 @@
 <svelte:window on:click={onWindowClick} on:keydown={onWindowKeydown} />
 
 <div class="relative shrink-0" class:z-50={isOpen} bind:this={rootEl}>
-    <button
+    <md-gb-button
         bind:this={buttonEl}
-        class="btn btn-xs btn-ghost gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base-100 focus-visible:bg-base-200"
-        type="button"
+        color="text"
+        size="xs"
+        class="gap-1"
         id={buttonId}
         aria-haspopup="menu"
         aria-expanded={isOpen}
@@ -118,7 +119,7 @@
                 stroke-width="1.5"
             />
         </svg>
-    </button>
+    </md-gb-button>
 
     {#if isOpen}
         <div

@@ -186,8 +186,8 @@
             : false;
 </script>
 
-<div class="card bg-base-100 shadow relative z-20">
-    <div class="card-body p-4">
+<md-gb-card color="elevated" class="relative z-20 w-full">
+    <div class="p-4">
         <div
             class={healthy
                 ? "flex flex-col lg:flex-row gap-6"
@@ -233,8 +233,9 @@
                         </svelte:element>
                         <div class="flex items-center gap-1 ml-auto shrink-0">
                             {#if cliPresent}
-                                <button
-                                    class="btn btn-sm btn-ghost gap-2 rounded-full pl-2 pr-3"
+                                <md-assist-chip
+                                    label="Connected"
+                                    class="shrink-0"
                                     aria-label="Connected"
                                     bind:this={statusBtn}
                                     on:mouseenter={() =>
@@ -244,7 +245,10 @@
                                     on:focus={() => (statusTipVisible = true)}
                                     on:blur={() => (statusTipVisible = false)}
                                 >
-                                    <span class="relative flex w-2.5 h-2.5">
+                                    <span
+                                        slot="icon"
+                                        class="relative flex w-2.5 h-2.5"
+                                    >
                                         <span
                                             class="absolute inline-flex h-full w-full rounded-full bg-success opacity-40"
                                         ></span>
@@ -252,11 +256,7 @@
                                             class="relative inline-flex w-2.5 h-2.5 rounded-full bg-success"
                                         ></span>
                                     </span>
-                                    <span
-                                        class="hidden lg:inline text-xs font-semibold"
-                                        >Connected</span
-                                    >
-                                </button>
+                                </md-assist-chip>
                             {:else}
                                 <a
                                     class="btn btn-sm btn-error gap-2 rounded-full"
@@ -434,8 +434,9 @@
                                             >{INSTALL_COMMAND}</code
                                         >
                                     </div>
-                                    <button
-                                        class="btn btn-primary px-4"
+                                    <md-gb-icon-button
+                                        color="filled"
+                                        size="sm"
                                         on:click={copyInstallCommand}
                                         aria-label="Copy install command"
                                     >
@@ -450,7 +451,7 @@
                                                 class="w-5 h-5"
                                             />
                                         {/if}
-                                    </button>
+                                    </md-gb-icon-button>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <a
@@ -516,4 +517,4 @@
             </div>
         </div>
     </div>
-</div>
+</md-gb-card>

@@ -192,7 +192,7 @@
                 </div>
             </div>
         {:else if errorMessage}
-            <div class="alert alert-error">
+            <div class="m3-error-banner">
                 <Icon icon="mdi:alert-circle" class="w-5 h-5" />
                 <span>{errorMessage}</span>
             </div>

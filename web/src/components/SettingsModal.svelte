@@ -319,7 +319,7 @@
                         {/if}
                     </div>
                     {#if errorMessage}
-                        <div class="alert alert-error py-1 px-3 text-xs mt-6">
+                        <div class="m3-error-banner py-1 px-3 text-xs mt-6">
                             <Icon icon="mdi:alert-circle" class="w-4 h-4" />
                             <span>{errorMessage}</span>
                         </div>

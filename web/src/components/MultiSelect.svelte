@@ -131,9 +131,7 @@
     {:else if selected.length <= 2}
       {label}:
       {#each selected as s}
-        <span class="badge badge-sm bg-primary text-primary-content text-xs"
-          >{s}</span
-        >
+        <span class="m3-pill text-xs">{s}</span>
       {/each}
     {:else}
       {label}: {selected.length} selected

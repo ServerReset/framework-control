@@ -641,6 +641,31 @@ md-outlined-segmented-button-set {
 	--md-outlined-segmented-button-label-text-size: 0.72rem;
 }
 
+/* M3 patterns without a Material Web element -------------------------------- */
+.m3-pill {
+	display: inline-flex;
+	align-items: center;
+	height: 1.25rem;
+	padding-inline: 0.5rem;
+	border-radius: var(--md-corner-sm);
+	background: var(--md-secondary-container);
+	color: var(--md-on-secondary-container);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.m3-error-banner {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	border-radius: var(--md-corner-md);
+	background: var(--md-error-container);
+	color: var(--md-on-error-container);
+	padding-block: 0.5rem;
+	padding-inline: 0.75rem;
+	font-size: 0.75rem;
+}
+
 /* Material badge indicators ------------------------------------------------ */
 md-gb-badge.status-dot::part(badge),
 md-gb-badge.update-dot::part(badge) {

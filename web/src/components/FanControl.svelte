@@ -940,15 +940,16 @@
 
 <div class="relative flex flex-col h-full min-h-0">
     {#if error}
-        <div class="alert alert-error text-sm">
+        <div class="m3-error-banner text-sm">
             <span>{error}</span>
         </div>
     {/if}
 
     {#if mode === "Auto"}
         <div class="flex-1 min-h-0 flex flex-col">
-            <div
-                class="card bg-base-200 p-3 h-full min-h-0 flex flex-col flex-1 w-full"
+            <md-gb-card
+                color="filled"
+                class="p-3 h-full min-h-0 flex flex-col flex-1 w-full"
             >
                 <div
                     class="flex-1 min-h-0 flex flex-col items-center justify-center px-6"
@@ -964,7 +965,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </md-gb-card>
         </div>
     {/if}
 

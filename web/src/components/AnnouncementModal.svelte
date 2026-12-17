@@ -55,7 +55,7 @@
             {@html announcement.html}
         </div>
         {#if errorMessage}
-            <div class="alert alert-error py-1 px-3 text-xs">
+            <div class="m3-error-banner py-1 px-3 text-xs">
                 <Icon icon="mdi:alert-circle" class="w-4 h-4" />
                 <span>{errorMessage}</span>
             </div>

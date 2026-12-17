@@ -26,7 +26,7 @@
   }
 </script>
 
-<div class="card bg-base-200 p-3 flex flex-col grow min-h-full w-full">
+<md-gb-card color="filled" class="p-3 flex flex-col grow min-h-full w-full">
   {#if !showSettings}
     <div class="flex flex-col flex-1" use:measureGraphHeight>
       <div class="flex items-center justify-between mb-2 gap-2 shrink-0">
@@ -67,4 +67,4 @@
       </div>
     </div>
   {/if}
-</div>
+</md-gb-card>
