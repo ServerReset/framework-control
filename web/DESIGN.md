@@ -92,10 +92,10 @@ easings for layout changes. Everything is disabled under
 - **Cards**: 28px corners, 1px outline through `surface-border`. Small nested
   cards use `bg-base-200` inside a `bg-base-100` panel.
 - **Dialogs**: Material `<md-dialog>` shells for Settings, Logs, the
-  announcement and the blocking version-mismatch gate (its `cancel` event is
-  prevented, so Escape and scrim clicks do nothing). The calibration overlay
-  uses `.modal-box`: surface-container-high, 28px corners and an expressive
-  entrance.
+  announcement, calibration and the blocking version-mismatch gate. Both
+  blocking flows prevent `cancel`, so Escape and scrim clicks do nothing.
+  Calibration's component event is named `cancelled` so it cannot collide with
+  the dialog's own `cancel` DOM event.
 - **Fields**: `<md-outlined-text-field>` for real fields; `<md-gb-switch>` for
   on/off settings and `<md-gb-checkbox>` for list selection.
 - **Slider**: `<md-slider>` with primary for the filled track and handle.

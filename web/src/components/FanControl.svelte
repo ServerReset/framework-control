@@ -1560,7 +1560,7 @@
 {#if showCalibration}
     <CalibrationModal
         on:done={(e) => handleCalibrationDone(e.detail)}
-        on:cancel={closeCalibration}
+        on:cancelled={closeCalibration}
     />
 {/if}
 

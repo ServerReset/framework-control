@@ -13,7 +13,7 @@
 
 	const dispatch = createEventDispatcher<{
 		done: CalibrationFan[];
-		cancel: void;
+		cancelled: void;
 	}>();
 
 	let progress = 0; // 0..100
@@ -171,44 +171,40 @@
 		start().finally(async () => {
 			await restoreFanState();
 			if (cancelled) {
-				dispatch('cancel');
+				dispatch('cancelled');
 			}
 		});
 	}
 </script>
 
-<div
-	class="fixed inset-0 z-50 flex items-center justify-center bg-black/32 backdrop-blur-[2px]"
->
-	<div class="card bg-base-100 p-5 w-[460px] max-w-[92vw] shadow-xl">
-		{#if !hasStarted}
-			<div class="space-y-3">
-				<div class="text-lg font-semibold tracking-tight">Calibrate to enable Live RPM</div>
-				<div class="text-sm opacity-80">
-					To display the live RPM overlay accurately, we need to measure how each fan's speed (RPM) maps to
-					duty percentage. This takes about a minute and will briefly spin the fans at different speeds.
-				</div>
-				<ul class="list-disc list-inside text-sm opacity-70">
-					<li>Your current fan settings will be restored after calibration.</li>
-					<li>You can cancel at any time.</li>
-				</ul>
-				<div class="mt-4 flex items-center justify-end gap-2">
-					<button class="btn btn-sm btn-tonal" on:click={() => dispatch('cancel')}>Cancel</button>
-					<button class="btn btn-sm btn-primary" on:click={onStart}> Start calibration </button>
-				</div>
+<md-dialog open on:cancel|preventDefault>
+	{#if !hasStarted}
+		<div slot="headline">Calibrate to enable Live RPM</div>
+		<div slot="content" class="space-y-3">
+			<div class="text-sm opacity-80">
+				To display the live RPM overlay accurately, we need to measure how each fan's speed (RPM) maps to
+				duty percentage. This takes about a minute and will briefly spin the fans at different speeds.
 			</div>
-		{:else}
-			<div class="flex items-center justify-between mb-2">
-				<div class="text-lg font-semibold tracking-tight">Calibrating fans</div>
-			</div>
-			<div class="text-sm opacity-80 mb-3">
+			<ul class="list-disc list-inside text-sm opacity-70">
+				<li>Your current fan settings will be restored after calibration.</li>
+				<li>You can cancel at any time.</li>
+			</ul>
+		</div>
+		<div slot="actions" class="flex items-center justify-end gap-2">
+			<button class="btn btn-sm btn-tonal" on:click={() => dispatch('cancelled')}>Cancel</button>
+			<button class="btn btn-sm btn-primary" on:click={onStart}>Start calibration</button>
+		</div>
+	{:else}
+		<div slot="headline">Calibrating fans</div>
+		<div slot="content" class="space-y-3">
+			<div class="text-sm opacity-80">
 				{info}
 				{$animatedProgress.toFixed(0)}%
 			</div>
 			<md-linear-progress value={$animatedProgress} max={100}></md-linear-progress>
-			<div class="mt-3 flex items-center justify-end gap-2">
-				<button class="btn btn-sm btn-tonal" on:click={cancel}>Cancel</button>
-			</div>
-		{/if}
-	</div>
-</div>
+		</div>
+		<div slot="actions" class="flex items-center justify-end gap-2">
+			<button class="btn btn-sm btn-tonal" on:click={cancel}>Cancel</button>
+		</div>
+	{/if}
+</md-dialog>
