@@ -24,10 +24,7 @@
     import GraphPanel from "./GraphPanel.svelte";
     import FanSelector from "./FanSelector.svelte";
     import FanProfileMenu from "./FanProfileMenu.svelte";
-    import {
-        PANEL_HEADER_OVERLAY_CLASS,
-        PANEL_HEADER_TOGGLE_CLASS,
-    } from "./Panel.svelte";
+    import { PANEL_HEADER_OVERLAY_CLASS } from "./Panel.svelte";
     import { tooltip } from "../lib/tooltip";
     import { measureSize, type MeasuredSize } from "../lib/measureSize";
 
@@ -65,6 +62,10 @@
 
     const FAN_MODES = ["Auto", "Manual", "Curve"] as const;
     let mode: (typeof FAN_MODES)[number] = "Auto";
+    function onFanModeSelection(event: Event) {
+        const detail = (event as CustomEvent<{ index: number }>).detail;
+        mode = FAN_MODES[detail.index] ?? mode;
+    }
     let onMountComplete = false;
     let prevMode: typeof mode = mode;
     let manualDutyPct = DEFAULTS.manual.duty_pct;
@@ -908,22 +909,18 @@
 
 <div class={PANEL_HEADER_OVERLAY_CLASS}>
     <FanProfileMenu fan={$configStore.config?.fan} update={updateProfiles} />
-    <div
-        class={PANEL_HEADER_TOGGLE_CLASS}
-        role="radiogroup"
+    <md-outlined-segmented-button-set
+        class="shrink-0 max-w-full"
         aria-label="Fan mode"
+        on:segmented-button-set-selection={onFanModeSelection}
     >
         {#each FAN_MODES as value (value)}
-            <input
-                type="radio"
-                name="fan-mode"
-                aria-label={value}
-                class="btn btn-xs join-item"
-                {value}
-                bind:group={mode}
-            />
+            <md-outlined-segmented-button
+                label={value}
+                selected={mode === value}
+            ></md-outlined-segmented-button>
         {/each}
-    </div>
+    </md-outlined-segmented-button-set>
 </div>
 
 <!-- preload icons -->

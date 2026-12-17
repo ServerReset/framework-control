@@ -380,7 +380,7 @@
                     {/if}
                 </div>
             </section>
-            <div class="divider opacity-80"></div>
+            <md-divider class="my-4"></md-divider>
             <section class="space-y-3">
                 <div>
                     <h4 class="font-semibold flex items-center gap-2">
@@ -448,7 +448,7 @@
                     {/each}
                 </div>
             </section>
-            <div class="divider opacity-80"></div>
+            <md-divider class="my-4"></md-divider>
             <section class="flex items-center justify-between gap-4">
                 <div>
                     <h4 class="font-semibold flex items-center gap-2">
@@ -508,7 +508,7 @@
                     ></div>
                 {/if}
             </section>
-            <div class="divider opacity-80"></div>
+            <md-divider class="my-4"></md-divider>
             <section class="flex items-center justify-between gap-4">
                 <div>
                     <h4 class="font-semibold flex items-center gap-2">
@@ -526,7 +526,7 @@
                 </div>
                 <ShortcutInstaller />
             </section>
-            <div class="divider opacity-80"></div>
+            <md-divider class="my-4"></md-divider>
             <section class="flex items-center justify-between gap-4">
                 <div>
                     <h4 class="font-semibold flex items-center gap-2">
@@ -545,7 +545,7 @@
                     View Logs
                 </button>
             </section>
-            <div class="divider opacity-80"></div>
+            <md-divider class="my-4"></md-divider>
             <section class="flex items-center justify-between gap-4">
                 <div>
                     <h4 class="font-semibold flex items-center gap-2">

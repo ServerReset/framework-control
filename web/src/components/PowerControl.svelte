@@ -12,10 +12,7 @@
     import { deepMerge } from "../lib/utils";
     import { followConfig, patch } from "../lib/config";
     import UiControlCard from "./UiControlCard.svelte";
-    import {
-        PANEL_HEADER_OVERLAY_CLASS,
-        PANEL_HEADER_TOGGLE_CLASS,
-    } from "./Panel.svelte";
+    import { PANEL_HEADER_OVERLAY_CLASS } from "./Panel.svelte";
     import { tooltip } from "../lib/tooltip";
     import { isWindows as getIsWindows } from "../lib/platform";
 
@@ -39,6 +36,12 @@
         try {
             localStorage.setItem(ACTIVE_PROFILE_KEY, profile);
         } catch (_) {}
+    }
+
+    function onPowerProfileSelection(event: Event) {
+        const detail = (event as CustomEvent<{ index: number }>).detail;
+        const opt = POWER_PROFILES[detail.index];
+        if (opt) setActiveProfile(opt.value);
     }
 
     let installingRyzenAdj = false;
@@ -372,23 +375,18 @@
 </script>
 
 <div class={PANEL_HEADER_OVERLAY_CLASS}>
-    <div
-        class={PANEL_HEADER_TOGGLE_CLASS}
-        role="radiogroup"
+    <md-outlined-segmented-button-set
+        class="shrink-0 max-w-full"
         aria-label="Power profile"
+        on:segmented-button-set-selection={onPowerProfileSelection}
     >
         {#each POWER_PROFILES as opt (opt.value)}
-            <input
-                type="radio"
-                name="power-profile"
-                aria-label={opt.label}
-                class="btn btn-xs join-item"
-                value={opt.value}
-                checked={activeProfile === opt.value}
-                on:change={() => setActiveProfile(opt.value)}
-            />
+            <md-outlined-segmented-button
+                label={opt.label}
+                selected={activeProfile === opt.value}
+            ></md-outlined-segmented-button>
         {/each}
-    </div>
+    </md-outlined-segmented-button-set>
 </div>
 
 <!-- Preload icons -->

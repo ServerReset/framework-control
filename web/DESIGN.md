@@ -14,6 +14,12 @@ the interactive controls come from Google's own Material Web components.
   **`<md-assist-chip>`** is the header metadata chip and the "What's new"
   action, and **`<md-dialog>`** from the base package is the shell for the
   Settings, Logs and announcement dialogs.
+- **Segmented controls** (fan mode, power profile) are
+  `<md-outlined-segmented-button-set>` with
+  `<md-outlined-segmented-button>` children; `<md-linear-progress>` and
+  `<md-divider>` replace the calibration progress bar and section dividers.
+  The inline profile-rename input stays a native input: it is a borderless
+  edit affordance inside a menu row, not a standalone field.
 - **Version status** in Settings is an M3 badge dot plus a label, not a
   daisyUI badge: `md-gb-badge` is Material's dot/count badge (it has no label
   variant), so the coloured dot carries the warning/success/neutral meaning

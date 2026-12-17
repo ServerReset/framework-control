@@ -635,6 +635,12 @@ input.btn[type='checkbox']:checked {
 	color: var(--md-on-secondary-container);
 }
 
+/* Segmented buttons: compact header density. */
+md-outlined-segmented-button-set {
+	--md-outlined-segmented-button-container-height: 28px;
+	--md-outlined-segmented-button-label-text-size: 0.72rem;
+}
+
 /* Material badge indicators ------------------------------------------------ */
 md-gb-badge.status-dot::part(badge),
 md-gb-badge.update-dot::part(badge) {

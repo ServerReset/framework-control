@@ -205,7 +205,7 @@
 				{info}
 				{$animatedProgress.toFixed(0)}%
 			</div>
-			<progress class="progress w-full" value={$animatedProgress} max="100"></progress>
+			<md-linear-progress value={$animatedProgress} max={100}></md-linear-progress>
 			<div class="mt-3 flex items-center justify-end gap-2">
 				<button class="btn btn-sm btn-tonal" on:click={cancel}>Cancel</button>
 			</div>
