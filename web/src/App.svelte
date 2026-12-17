@@ -435,6 +435,26 @@
             {/each}
         </section>
     </div>
+    {#if !showMismatchGate}
+        <md-gb-fab
+            color="primary-container"
+            class="app-fab"
+            aria-label={editing
+                ? "Finish customizing the dashboard"
+                : "Customize dashboard layout"}
+            on:click={() => (editing = !editing)}
+        >
+            <Icon
+                icon={editing
+                    ? "mdi:check"
+                    : "mdi:view-dashboard-edit-outline"}
+                class="w-6 h-6"
+            />
+            {#if editing}
+                <span class="fab-label">Done</span>
+            {/if}
+        </md-gb-fab>
+    {/if}
     {#if showMismatchGate}
         <VersionMismatchModal
             serviceCurrent={serviceCurrentVersion}

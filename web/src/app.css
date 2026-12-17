@@ -666,6 +666,14 @@ md-outlined-segmented-button-set {
 	font-size: 0.75rem;
 }
 
+/* Floating action button: the dashboard's primary edit action. */
+.app-fab {
+	position: fixed;
+	right: 1.5rem;
+	bottom: 1.5rem;
+	z-index: 40;
+}
+
 /* Material badge indicators ------------------------------------------------ */
 md-gb-badge.status-dot::part(badge),
 md-gb-badge.update-dot::part(badge) {
